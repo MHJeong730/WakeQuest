@@ -3,4 +3,7 @@ plugins {
     alias(libs.plugins.android.application) apply false
 
     id("com.google.devtools.ksp") version "2.3.13" apply false
+
+    val room_version = "3.0.3"
+    id("androidx.room3") version "$room_version" apply false
 }

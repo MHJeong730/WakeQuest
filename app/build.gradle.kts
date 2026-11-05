@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
 
     id("com.google.devtools.ksp")
+    id("androidx.room3")
 }
 
 android {
@@ -46,4 +47,8 @@ dependencies {
         val room_version = "3.0.3"
         implementation("androidx.room3:room3-runtime:$room_version")
         ksp("androidx.room3:room3-compiler:$room_version")
+}
+
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
