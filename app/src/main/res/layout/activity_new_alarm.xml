@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:orientation="vertical"
+    tools:context=".NewAlarmActivity">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_light"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbarNewAlarm"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize">
+
+            <ImageView
+                android:id="@+id/btnCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans-serif-medium"
+                android:text="New Alarm"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/btnSave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Save"
+                android:textColor="@color/wakequest_orange"
+                android:textSize="16sp" />
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="40dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Time Picker Area (Simplified for mock) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:text="06 : 30"
+                android:textColor="@color/text_primary"
+                android:textSize="72sp"
+                android:fontFamily="sans-serif-light" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Rings in 11 hours 24 mins"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <!-- Repeat Days -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView style="@style/DayChip.Active" android:text="M" />
+                <TextView style="@style/DayChip.Active" android:text="T" />
+                <TextView style="@style/DayChip.Active" android:text="W" />
+                <TextView style="@style/DayChip.Active" android:text="T" />
+                <TextView style="@style/DayChip.Active" android:text="F" />
+                <TextView style="@style/DayChip.Inactive" android:text="S" />
+                <TextView style="@style/DayChip.Inactive" android:text="S" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="32dp"
+                android:background="@color/divider_color" />
+
+            <!-- Settings List -->
+            <!-- Label -->
+            <LinearLayout style="@style/SettingRow">
+                <TextView style="@style/SettingTitle" android:text="Label" />
+                <TextView style="@style/SettingValue" android:text="Gym day >" />
+            </LinearLayout>
+
+            <!-- Mission Selection (CRUCIAL) -->
+            <LinearLayout style="@style/SettingRow"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_mission_badge"
+                android:paddingVertical="16dp"
+                android:paddingHorizontal="16dp">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@android:drawable/ic_popup_sync"
+                    app:tint="@color/wakequest_orange" />
+                <TextView
+                    style="@style/SettingTitle"
+                    android:layout_marginStart="16dp"
+                    android:text="Wake Mission"
+                    android:textColor="@color/wakequest_orange"
+                    android:textStyle="bold" />
+                <TextView
+                    style="@style/SettingValue"
+                    android:text="Shake (10x) >"
+                    android:textColor="@color/wakequest_orange" />
+            </LinearLayout>
+
+            <!-- Backup Mission -->
+            <LinearLayout style="@style/SettingRow">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@android:drawable/ic_secure"
+                    app:tint="@color/text_secondary" />
+                <TextView
+                    style="@style/SettingTitle"
+                    android:layout_marginStart="8dp"
+                    android:text="Backup Mission" />
+                <TextView style="@style/SettingValue" android:text="Math >" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

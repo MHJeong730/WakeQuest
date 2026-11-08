@@ -1,0 +1,8 @@
+# Agent Exclude File
+# AI 에이전트가 읽지 말아야 할 시크릿 파일과 민감한 정보를 정의합니다.
+
+local.properties
+mcp.json
+*.jks
+*.keystore
+secrets.properties
