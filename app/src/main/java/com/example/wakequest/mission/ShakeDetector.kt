@@ -8,10 +8,13 @@ import kotlin.math.sqrt
 
 class ShakeDetector(private val onShake: () -> Unit) : SensorEventListener {
 
-    // Gravity threshold for shake detection (e.g., 2.7G is a moderately strong shake)
-    private var shakeThresholdGravity = 2.7f
-    // Minimum time between recognized shakes (in milliseconds)
-    private var shakeSlopTimeMs = 500
+    // Gravity threshold for shake detection. 
+    // Reduced from 2.7f to 1.8f for a more natural physical phone shake experience.
+    // 1.0f is rest (gravity). 1.8f means a moderate, deliberate shake.
+    private var shakeThresholdGravity = 1.8f
+    // Minimum time between recognized shakes (in milliseconds). 
+    // Reduced to 300ms to allow a faster shaking rhythm.
+    private var shakeSlopTimeMs = 300
     private var lastShakeTime: Long = 0
 
     override fun onSensorChanged(event: SensorEvent?) {
