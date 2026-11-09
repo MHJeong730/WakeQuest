@@ -113,7 +113,9 @@
             </LinearLayout>
 
             <!-- Mission Selection (CRUCIAL) -->
-            <LinearLayout style="@style/SettingRow"
+            <LinearLayout
+                android:id="@+id/badgeMission"
+                style="@style/SettingRow"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_mission_badge"
                 android:paddingVertical="16dp"
