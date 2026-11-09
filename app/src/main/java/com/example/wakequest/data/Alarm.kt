@@ -9,13 +9,7 @@ data class Alarm(
     val alarmName : String,
     val hour : Int,
     val minute : Int,
+    val isPm : Boolean,
+    val repeatDays : Set<Day> = emptySet(), // list of iterated days
     val isEnabled: Boolean = true
 )
-
-
-//@Entity
-//data class User(
-//    @PrimaryKey val uid: Int,
-//    @ColumnInfo(name = "first_name") val firstName: String,
-//    @ColumnInfo(name = "last_name") val lastName: String
-//)
