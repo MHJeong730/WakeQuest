@@ -22,8 +22,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Setup Bottom Navigation (Placeholder for now)
+        // Setup Bottom Navigation
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        bottomNavigation.selectedItemId = R.id.nav_alarms
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_alarms -> true
@@ -33,6 +34,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.nav_settings -> {
                     startActivity(Intent(this, com.example.wakequest.ui.SettingsActivity::class.java))
+                    // finish() // Do not finish MainActivity so we can return easily
                     true
                 }
                 else -> false
