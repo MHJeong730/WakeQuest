@@ -90,37 +90,37 @@
 
                 <TextView
                     android:id="@+id/mon"
-                    style="@style/DayChip.Active"
+                    style="@style/DayChip"
                     android:text="M" />
 
                 <TextView
                     android:id="@+id/tue"
-                    style="@style/DayChip.Active"
+                    style="@style/DayChip"
                     android:text="T" />
 
                 <TextView
                     android:id="@+id/wed"
-                    style="@style/DayChip.Active"
+                    style="@style/DayChip"
                     android:text="W" />
 
                 <TextView
                     android:id="@+id/thu"
-                    style="@style/DayChip.Active"
+                    style="@style/DayChip"
                     android:text="T" />
 
                 <TextView
                     android:id="@+id/fri"
-                    style="@style/DayChip.Active"
+                    style="@style/DayChip"
                     android:text="F" />
 
                 <TextView
                     android:id="@+id/sat"
-                    style="@style/DayChip.Inactive"
+                    style="@style/DayChip"
                     android:text="S" />
 
                 <TextView
                     android:id="@+id/sun"
-                    style="@style/DayChip.Inactive"
+                    style="@style/DayChip"
                     android:text="S" />
             </LinearLayout>
 
