@@ -3,7 +3,7 @@
 **Project Title:** WakeQuest ("The alarm that stops only when you move")  
 **Platform:** Android 15+ (API 35+), Kotlin, Material 3  
 **Team Members:** Geon Kim (GK), Jeong Minhee (JM), Mingyeong Kim (MK)  
-**Date:** November 2026  
+**Date:** November 10 2026  
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### Jeong Minhee (JM) — Database & Alarm Core
 - **Room Database Setup:** Configured Room entities (`Alarm.kt`), DAO interface (`AlarmDao.kt`), and database class (`AppDatabase.kt`) with schema export configuration.
-- *(Teammate Note: Add any additional completed database or scheduling items here)*
+- **Room schema for storing Alarms** : finished setting up the attributes for the Alarm table, DAO, and Database singleton
 
 ### Mingyeong Kim (MK) — Location, Camera & Light Missions
 - *(Teammate Note: Add completed items regarding GPS, CameraX/ML Kit, or Light sensor missions here)*
@@ -42,9 +42,11 @@
 - **Final Sensor Polish:** Perform further threshold tuning on additional physical test devices.
 
 ### Jeong Minhee (JM) — Database & Alarm Core
+- **New Alarm Store** : Store the newly made alarm.
 - **Exact Alarm Scheduling:** Implement `AlarmManager` exact alarm scheduling and background `BroadcastReceiver`.
 - **Snooze & Backup Mission Timers:** Implement background timers for emergency snooze and delayed backup mission unlocking.
-- *(Teammate Note: Add any remaining database or scheduling tasks here)*
+- **Stats** : Make DB for stats to display weekly wake-up streaks and mission completion history.
+- **External APIs** : Integrating external APIs to advance the project
 
 ### Mingyeong Kim (MK) — Location, Camera & Light Missions
 - **Location Mission:** Integrate GPS location services and Google Maps API for target radius detection.
@@ -71,7 +73,7 @@
 2. **Device Sensor Availability Handling:** Some Android devices lack dedicated hardware step counters (`TYPE_STEP_COUNTER`). We have implemented runtime checks to disable unavailable missions and offer backup missions, per domain rules.
 
 ### Jeong Minhee (JM)
-- *(Teammate Note: List any technical challenges regarding exact alarm permissions (`SCHEDULE_EXACT_ALARM`), full-screen intent limits on Android 14+, or Room migrations here)*
-
+1. Is it okay to use other LLM to help develop this project, not in agent mode? (e.g. : understanding code, translate API docs, help writing the documents, suggest variable name or implementaion...)
+2. Is there any external APIs you recommand to use in our project? now I am thinking of implementing login/logout and cloud database, so that the alarm can be seen (if logged in) in other devices. Is this enough?
 ### Mingyeong Kim (MK)
 - *(Teammate Note: List any technical challenges regarding CameraX preview setup, ML Kit barcode scanning, or location permission handling here)*
