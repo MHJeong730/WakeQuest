@@ -75,7 +75,7 @@
             android:id="@+id/textLuxTarget"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="목표: 100 lux"
+            android:text="Target: 100 lux"
             android:textColor="@color/text_secondary"
             android:textSize="16sp" />
     </LinearLayout>
@@ -88,7 +88,7 @@
         android:layout_marginBottom="64dp"
         android:gravity="center"
         android:paddingHorizontal="24dp"
-        android:text="조명을 켜거나 밝은 곳에 1.5초간 유지하세요"
+        android:text="Turn on the light and keep it bright for 1.5 seconds."
         android:textColor="@color/text_secondary"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -103,7 +103,7 @@
         android:layout_marginBottom="64dp"
         android:fontFamily="sans-serif-bold"
         android:gravity="center"
-        android:text="미션 완료"
+        android:text="Mission Complete"
         android:textColor="@color/wakequest_orange"
         android:textSize="28sp"
         android:visibility="gone"

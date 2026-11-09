@@ -67,7 +67,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
 
         if (lightSensor == null) {
             textLuxValue.text = "N/A"
-            textInstruction.text = "이 기기는 조도 센서를 지원하지 않습니다."
+            textInstruction.text = "This device does not support a light sensor."
             return
         }
 
