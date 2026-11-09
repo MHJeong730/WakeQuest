@@ -1,20 +1,49 @@
 package com.example.wakequest
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.wakequest.ui.ChooseMissionActivity
+import com.example.wakequest.ui.NewAlarmActivity
+import com.example.wakequest.ui.RingingActivity
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // Setup Floating Action Button to navigate to NewAlarmActivity
+        val fabAddAlarm = findViewById<FloatingActionButton>(R.id.fabAddAlarm)
+        fabAddAlarm.setOnClickListener {
+            val intent = Intent(this, NewAlarmActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Setup Bottom Navigation (Placeholder for now)
+        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_alarms -> true
+                R.id.nav_stats -> {
+                    // TODO: Navigate to StatsActivity
+                    true
+                }
+                R.id.nav_settings -> {
+                    // TODO: Navigate to SettingsActivity
+                    true
+                }
+                else -> false
+            }
+        }
+        
+        // TEMPORARY: For testing Ringing screen, long press FAB
+        fabAddAlarm.setOnLongClickListener {
+            val intent = Intent(this, RingingActivity::class.java)
+            startActivity(intent)
+            true
         }
     }
 }

@@ -40,7 +40,8 @@
             android:paddingTop="8dp">
 
             <!-- Selected Mission Item (Shake) -->
-            <LinearLayout style="@style/SettingRow"
+            <LinearLayout android:id="@+id/itemShakeMission"
+                style="@style/SettingRow"
                 android:background="@color/wakequest_orange_light">
                 <ImageView
                     android:layout_width="24dp"
