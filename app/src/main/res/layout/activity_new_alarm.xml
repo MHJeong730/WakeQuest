@@ -130,6 +130,7 @@
                     android:textColor="@color/wakequest_orange"
                     android:textStyle="bold" />
                 <TextView
+                    android:id="@+id/textSelectedMission"
                     style="@style/SettingValue"
                     android:text="Shake (10x) >"
                     android:textColor="@color/wakequest_orange" />

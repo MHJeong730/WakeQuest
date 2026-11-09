@@ -13,6 +13,7 @@
         android:background="@color/background_light">
 
         <ImageView
+            android:id="@+id/btnBack"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@android:drawable/ic_menu_revert"
@@ -76,7 +77,8 @@
             </LinearLayout>
 
             <!-- Unselected Mission Item (Walk) -->
-            <LinearLayout style="@style/SettingRow">
+            <LinearLayout android:id="@+id/itemWalkMission"
+                style="@style/SettingRow">
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
