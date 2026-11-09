@@ -8,6 +8,7 @@
 
     <!-- Top App Bar -->
     <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarChooseMission"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/background_light">
@@ -32,7 +33,10 @@
     <!-- Mission List -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="48dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,12 +47,12 @@
             <!-- Selected Mission Item (Shake) -->
             <LinearLayout android:id="@+id/itemShakeMission"
                 style="@style/SettingRow"
-                android:background="@color/wakequest_orange_light">
+                android:background="@android:color/transparent">
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@android:drawable/ic_popup_sync"
-                    app:tint="@color/wakequest_orange" />
+                    app:tint="@color/text_primary" />
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -73,7 +77,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@android:drawable/checkbox_on_background"
-                    app:tint="@color/wakequest_orange" />
+                    app:tint="@android:color/transparent" />
             </LinearLayout>
 
             <!-- Unselected Mission Item (Walk) -->
