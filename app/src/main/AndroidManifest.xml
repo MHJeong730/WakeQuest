@@ -21,6 +21,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.ChooseMissionActivity" />
+        <activity android:name=".ui.NewAlarmActivity" />
+        <activity android:name=".ui.RingingActivity" />
+        <activity android:name=".ui.ShakeMissionSettingsActivity" />
+        <activity android:name=".ui.ShakeMissionExecutionActivity" />
+        <activity android:name=".ui.WalkMissionExecutionActivity" />
+        <activity android:name=".ui.FlipMissionExecutionActivity" />
+        <activity android:name=".ui.SuccessActivity" />
+        <activity android:name=".ui.SettingsActivity" />
     </application>
 
 </manifest>

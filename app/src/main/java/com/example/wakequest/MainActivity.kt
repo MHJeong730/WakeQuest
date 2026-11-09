@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_settings -> {
-                    // TODO: Navigate to SettingsActivity
+                    startActivity(Intent(this, com.example.wakequest.ui.SettingsActivity::class.java))
                     true
                 }
                 else -> false
