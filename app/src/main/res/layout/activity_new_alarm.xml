@@ -113,7 +113,9 @@
             </LinearLayout>
 
             <!-- Mission Selection (CRUCIAL) -->
-            <LinearLayout style="@style/SettingRow"
+            <LinearLayout
+                android:id="@+id/badgeMission"
+                style="@style/SettingRow"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_mission_badge"
                 android:paddingVertical="16dp"
@@ -130,6 +132,7 @@
                     android:textColor="@color/wakequest_orange"
                     android:textStyle="bold" />
                 <TextView
+                    android:id="@+id/textSelectedMission"
                     style="@style/SettingValue"
                     android:text="Shake (10x) >"
                     android:textColor="@color/wakequest_orange" />
