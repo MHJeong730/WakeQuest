@@ -1,5 +1,6 @@
 package com.example.wakequest.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -14,7 +15,9 @@ class RingingActivity : AppCompatActivity() {
         
         val btnStartMission = findViewById<Button>(R.id.btnStartMission)
         btnStartMission.setOnClickListener {
-            // TODO: Navigate to ShakeMissionExecutionActivity
+            val intent = Intent(this, ShakeMissionExecutionActivity::class.java)
+            startActivity(intent)
+            finish() // Close ringing screen
         }
         
         val btnEmergencySnooze = findViewById<TextView>(R.id.btnEmergencySnooze)
