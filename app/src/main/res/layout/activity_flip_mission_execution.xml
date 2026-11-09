@@ -40,7 +40,7 @@
         android:layout_width="160dp"
         android:layout_height="160dp"
         android:layout_marginTop="64dp"
-        android:src="@android:drawable/ic_menu_always_invoke_with_half_screen"
+        android:src="@android:drawable/ic_menu_rotate"
         app:tint="@color/text_primary"
         app:layout_constraintBottom_toTopOf="@+id/textInstructionTitle"
         app:layout_constraintEnd_toEndOf="parent"
