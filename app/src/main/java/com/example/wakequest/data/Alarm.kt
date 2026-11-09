@@ -11,5 +11,6 @@ data class Alarm(
     val minute : Int,
     val isPm : Boolean,
     val repeatDays : Set<Day> = emptySet(), // list of iterated days
+    val missionType : String,
     val isEnabled: Boolean = true
 )
