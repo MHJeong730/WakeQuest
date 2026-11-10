@@ -30,8 +30,7 @@
 - **Room schema for storing Alarms** : finished setting up the attributes for the Alarm table, DAO, and Database singleton
 
 ### Mingyeong Kim (MK) — Location, Camera & Light Missions
-- *(Teammate Note: Add completed items regarding GPS, CameraX/ML Kit, or Light sensor missions here)*
-
+- **Light Mission:** Implemented `LightDetector.kt` and `LightMissionExecutionActivity.kt`. Completes when light stays at or above 100 lux for 1.5 seconds.
 ---
 
 ## 2. Incomplete Work
@@ -51,8 +50,8 @@
 ### Mingyeong Kim (MK) — Location, Camera & Light Missions
 - **Location Mission:** Integrate GPS location services and Google Maps API for target radius detection.
 - **Scan Mission:** Integrate CameraX and ML Kit for QR/barcode scanning.
-- **Light Mission:** Implement Light sensor intensity detection.
 - **Permission Setup Onboarding Flow:** Build the onboarding permission request Activity.
+- **Mission Selection Integration:** Add the Light mission to the mission list and connect it to the alarm flow.
 
 ---
 
@@ -76,4 +75,4 @@
 1. Is it okay to use other LLM to help develop this project, not in agent mode? (e.g. : understanding code, translate API docs, help writing the documents, suggest variable name or implementaion...)
 2. Is there any external APIs you recommand to use in our project? now I am thinking of implementing login/logout and cloud database, so that the alarm can be seen (if logged in) in other devices. Is this enough?
 ### Mingyeong Kim (MK)
-- *(Teammate Note: List any technical challenges regarding CameraX preview setup, ML Kit barcode scanning, or location permission handling here)*
+1. **Environment-dependent completion:** In a bright room the Light mission completes right after launch, so the 100 lux threshold may need tuning for demos.
