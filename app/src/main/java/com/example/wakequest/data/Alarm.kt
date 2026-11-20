@@ -7,7 +7,7 @@ import androidx.room3.PrimaryKey
 data class Alarm(
     @PrimaryKey(autoGenerate = true) val alarmId: Int = 0,
     val alarmName : String,
-    val hour : Int,
+    val hour : Int, // in 24 hour format
     val minute : Int,
     val isPm : Boolean,
     val repeatDays : Set<Day> = emptySet(), // list of iterated days

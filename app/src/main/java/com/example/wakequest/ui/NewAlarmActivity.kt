@@ -6,22 +6,30 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.wakequest.data.Alarm
+import com.example.wakequest.data.AppDatabase
 import com.example.wakequest.data.Day
 import com.example.wakequest.databinding.ActivityNewAlarmBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class NewAlarmActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
+    private var selectedMissionId: String = "SHAKE" // default mission is selected, so the selectedMissionId is "SHAKE"
 
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME")
-            if (missionName != null) {
-                binding.textSelectedMission.text = "$missionName >"
-            }
+            val missionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: "SHAKE"
+            val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME") ?: "Shake phone"
+
+            selectedMissionId = missionId
+            binding.textSelectedMission.text = "$missionName >"
         }
     }
 
@@ -36,18 +44,31 @@ class NewAlarmActivity : AppCompatActivity() {
         setupDayToggles()
 
         binding.btnSave.setOnClickListener {
-            // 1. read time from TimePicker
-            val hour24 = binding.timePicker.hour // 0..23 (Kotlin 24시간 형식)
+            // 1. read time from TimePicker (in 24-hour format 0..23)
+            val hour24 = binding.timePicker.hour // 0..23
             val minute = binding.timePicker.minute
-
             val isPm = hour24 >= 12
 
             // 2. read label text from EditText
             val alarmName = binding.editAlarmName.text.toString().ifEmpty { "Alarm" }
 
-            // 3. read
-            // TODO: Save alarm to database
-            finish()
+            // 3. Create Alarm entity (storing hour in 24-hour format) & save to Room DB
+            val newAlarm = Alarm(
+                alarmName = alarmName,
+                hour = hour24,
+                minute = minute,
+                isPm = isPm,
+                repeatDays = selectedDays,
+                missionType = selectedMissionId
+            )
+
+            lifecycleScope.launch(Dispatchers.IO) { // start new coroutine so that the screen do not stop
+                val db = AppDatabase.getDatabase(applicationContext)
+                db.alarmDao().addAlarm(newAlarm)
+                withContext(Dispatchers.Main) {
+                    finish()
+                }
+            }
         }
 
         // Mission selection flow
