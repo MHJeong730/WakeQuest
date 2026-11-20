@@ -32,6 +32,9 @@
         <activity android:name=".ui.FlipMissionExecutionActivity" />
         <activity android:name=".ui.SuccessActivity" />
         <activity android:name=".ui.SettingsActivity" />
+        <activity
+            android:name=".ui.LightMissionExecutionActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
