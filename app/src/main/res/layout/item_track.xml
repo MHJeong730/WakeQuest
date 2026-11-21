@@ -73,9 +73,8 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginStart="16dp"
-        android:src="@android:drawable/checkbox_on_background"
+        android:src="@drawable/ic_check_orange"
         android:visibility="invisible"
-        app:tint="@color/wakequest_orange"
         tools:visibility="visible" />
 
 </LinearLayout>

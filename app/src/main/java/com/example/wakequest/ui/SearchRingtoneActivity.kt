@@ -132,13 +132,11 @@ class SearchRingtoneActivity : AppCompatActivity() {
     }
 
     private fun returnSelectedTrack(track: Track) {
-        // We delay returning immediately so the user can hear the preview.
-        // In a real app, you might have a dedicated "Select" button.
-        // For simplicity, we just set the result now but don't finish() immediately.
         val resultIntent = Intent()
         resultIntent.putExtra("EXTRA_RINGTONE_NAME", "${track.trackName} - ${track.artistName}")
         resultIntent.putExtra("EXTRA_RINGTONE_URL", track.previewUrl)
-        setResult(Activity.RESULT_OK, resultIntent)
+        setResult(RESULT_OK, resultIntent)
+        finish()
     }
 
     private fun initializePlayer() {
