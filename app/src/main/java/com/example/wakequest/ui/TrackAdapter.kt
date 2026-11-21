@@ -6,11 +6,13 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.wakequest.R
 import com.example.wakequest.api.Track
 
 class TrackAdapter(
-    private val onTrackClick: (Track) -> Unit
+    private val onTrackPlayToggle: (Track) -> Unit,
+    private val onTrackSelect: (Track) -> Unit
 ) : RecyclerView.Adapter<TrackAdapter.TrackViewHolder>() {
 
     private var tracks: List<Track> = emptyList()
@@ -34,6 +36,10 @@ class TrackAdapter(
         playingTrackId = trackId
         notifyDataSetChanged()
     }
+    
+    fun getTrackById(trackId: Long): Track? {
+        return tracks.find { it.trackId == trackId }
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -48,6 +54,7 @@ class TrackAdapter(
     override fun getItemCount(): Int = tracks.size
 
     inner class TrackViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val imageAlbumArt: ImageView = itemView.findViewById(R.id.imageAlbumArt)
         private val textTrackName: TextView = itemView.findViewById(R.id.textTrackName)
         private val textArtistName: TextView = itemView.findViewById(R.id.textArtistName)
         private val iconSelected: ImageView = itemView.findViewById(R.id.iconSelected)
@@ -56,6 +63,12 @@ class TrackAdapter(
         fun bind(track: Track) {
             textTrackName.text = track.trackName
             textArtistName.text = track.artistName
+
+            // Load Album Art using Glide
+            Glide.with(itemView.context)
+                .load(track.artworkUrl100)
+                .placeholder(R.color.divider_color) // optional placeholder
+                .into(imageAlbumArt)
 
             // Show checkmark if selected
             iconSelected.visibility = if (track.trackId == selectedTrackId) View.VISIBLE else View.INVISIBLE
@@ -67,8 +80,14 @@ class TrackAdapter(
                 iconPlayPause.setImageResource(android.R.drawable.ic_media_play)
             }
 
+            // Click play button to toggle audio
+            iconPlayPause.setOnClickListener {
+                onTrackPlayToggle(track)
+            }
+
+            // Click the whole row to select the track
             itemView.setOnClickListener {
-                onTrackClick(track)
+                onTrackSelect(track)
             }
         }
     }

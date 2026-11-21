@@ -8,6 +8,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
@@ -41,15 +42,28 @@ class SearchRingtoneActivity : AppCompatActivity() {
         val btnBack = findViewById<ImageView>(R.id.btnBack)
         btnBack.setOnClickListener { finish() }
 
+        val btnSave = findViewById<TextView>(R.id.btnSave)
+        btnSave.setOnClickListener {
+            adapter.selectedTrackId?.let { trackId ->
+                val track = adapter.getTrackById(trackId)
+                if (track != null) {
+                    returnSelectedTrack(track)
+                }
+            } ?: run {
+                Toast.makeText(this, "Please select a ringtone first", Toast.LENGTH_SHORT).show()
+            }
+        }
+
         setupRecyclerView()
         setupSearch()
         initializePlayer()
     }
 
     private fun setupRecyclerView() {
-        adapter = TrackAdapter { track ->
-            onTrackClicked(track)
-        }
+        adapter = TrackAdapter(
+            onTrackPlayToggle = { track -> onTrackPlayToggle(track) },
+            onTrackSelect = { track -> onTrackSelected(track) }
+        )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
     }
@@ -90,7 +104,7 @@ class SearchRingtoneActivity : AppCompatActivity() {
         }
     }
 
-    private fun onTrackClicked(track: Track) {
+    private fun onTrackPlayToggle(track: Track) {
         // Toggle play/pause if clicking the same track
         if (adapter.playingTrackId == track.trackId) {
             exoPlayer?.pause()
@@ -102,11 +116,11 @@ class SearchRingtoneActivity : AppCompatActivity() {
         track.previewUrl?.let { url ->
             playAudio(url)
             adapter.setPlayingTrack(track.trackId)
-            adapter.setSelectedTrack(track.trackId)
-            
-            // Return selected track info to NewAlarmActivity
-            returnSelectedTrack(track)
         }
+    }
+    
+    private fun onTrackSelected(track: Track) {
+        adapter.setSelectedTrack(track.trackId)
     }
 
     private fun playAudio(url: String) {

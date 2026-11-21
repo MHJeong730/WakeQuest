@@ -52,6 +52,9 @@ dependencies {
     // Retrofit & Gson for iTunes Search API
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // Glide for image loading (Album Art)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
     
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
