@@ -16,11 +16,10 @@
 - **UI/UX Polish & Bug Fixes:** Resolved FAB and BottomNavigation layout overlaps using `ConstraintLayout` constraints, fixed text truncation using marquee effects, and polished Activity result contracts for smooth data passing.
 
 ### Jeong Minhee (JM)
-- **Room Database Integration:** Finalized Room database schema, entities (`Alarm.kt`), and DAO operations for persistent alarm storage.
-- **Alarm Scheduling Core:** Implemented background alarm scheduling structure and core ringing triggers.
+- *(Team member will fill in implemented technical components)*
 
 ### Mingyeong Kim (MK)
-- **Light Sensor Mission:** Implemented `LightDetector` and `LightMissionExecutionActivity` utilizing the device ambient light sensor to complete wake-up missions.
+- *(Team member will fill in implemented technical components)*
 
 ---
 
@@ -31,8 +30,7 @@
 2. **UI Responsiveness:** Verifying touch targets and marquee text behavior across various screen densities.
 
 ### Jeong Minhee (JM)
-1. Exact alarm permission handling (`SCHEDULE_EXACT_ALARM`) on Android 14+ devices.
-2. Background broadcast receiver reliability after device reboots.
+- *(Team member will fill in ongoing issues or discussion topics)*
 
 ### Mingyeong Kim (MK)
-1. Ambient light sensor threshold tuning for varying indoor/outdoor lighting conditions during live demos.
+- *(Team member will fill in ongoing issues or discussion topics)*
