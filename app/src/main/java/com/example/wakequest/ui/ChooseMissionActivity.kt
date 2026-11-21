@@ -3,27 +3,25 @@ package com.example.wakequest.ui
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageView
-import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityChooseMissionBinding
 
 class ChooseMissionActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityChooseMissionBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_choose_mission)
+        binding = ActivityChooseMissionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val btnBack = findViewById<ImageView>(R.id.btnBack)
-        btnBack?.setOnClickListener { finish() }
+        binding.btnBack.setOnClickListener { finish() }
 
-        val itemShakeMission = findViewById<LinearLayout>(R.id.itemShakeMission)
-        itemShakeMission?.setOnClickListener {
+        binding.itemShakeMission.setOnClickListener {
             returnSelectedMission("SHAKE", "Shake phone")
         }
 
-        val itemWalkMission = findViewById<LinearLayout>(R.id.itemWalkMission)
-        itemWalkMission?.setOnClickListener {
+        binding.itemWalkMission.setOnClickListener {
             returnSelectedMission("WALK", "Walk steps")
         }
     }
