@@ -127,7 +127,7 @@ class SearchRingtoneActivity : AppCompatActivity() {
 
     private fun initializePlayer() {
         val audioAttributes = AudioAttributes.Builder()
-            .setUsage(C.USAGE_ALARM)
+            .setUsage(C.USAGE_MEDIA)
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
             .build()
 
