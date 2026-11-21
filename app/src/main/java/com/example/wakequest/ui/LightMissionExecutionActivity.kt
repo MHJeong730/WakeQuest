@@ -105,6 +105,13 @@ class LightMissionExecutionActivity : AppCompatActivity() {
         lightSensor?.let {
             sensorManager.unregisterListener(lightDetector)
         }
+
+        // Delay and navigate to success screen
+        handler.postDelayed({
+            val intent = android.content.Intent(this, SuccessActivity::class.java)
+            startActivity(intent)
+            finish()
+        }, 1500)
     }
 
     override fun onResume() {
