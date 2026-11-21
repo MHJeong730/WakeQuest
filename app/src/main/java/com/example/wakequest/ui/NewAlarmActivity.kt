@@ -22,6 +22,7 @@ class NewAlarmActivity : AppCompatActivity() {
             val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME")
             if (missionName != null) {
                 textSelectedMission.text = "$missionName >"
+                textSelectedMission.isSelected = true
             }
         }
     }
@@ -33,6 +34,7 @@ class NewAlarmActivity : AppCompatActivity() {
             val ringtoneName = result.data?.getStringExtra("EXTRA_RINGTONE_NAME")
             if (ringtoneName != null) {
                 textSelectedRingtone.text = "$ringtoneName >"
+                textSelectedRingtone.isSelected = true
             }
         }
     }

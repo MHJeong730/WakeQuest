@@ -62,6 +62,8 @@ class TrackAdapter(
 
         fun bind(track: Track) {
             textTrackName.text = track.trackName
+            textTrackName.isSelected = true // Enable marquee effect
+            
             textArtistName.text = track.artistName
 
             // Load Album Art using Glide
