@@ -115,6 +115,8 @@
             <!-- Ringtone -->
             <LinearLayout
                 android:id="@+id/boxRingtone"
+                android:clickable="true"
+                android:focusable="true"
                 style="@style/SettingRow">
                 <TextView style="@style/SettingTitle" android:text="Ringtone" />
                 <TextView
@@ -126,6 +128,8 @@
             <!-- Mission Selection (CRUCIAL) -->
             <LinearLayout
                 android:id="@+id/badgeMission"
+                android:clickable="true"
+                android:focusable="true"
                 style="@style/SettingRow"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_mission_badge"
