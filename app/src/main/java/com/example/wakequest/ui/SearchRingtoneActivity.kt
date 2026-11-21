@@ -1,0 +1,139 @@
+package com.example.wakequest.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.ProgressBar
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.media3.common.MediaItem
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.wakequest.R
+import com.example.wakequest.api.RetrofitClient
+import com.example.wakequest.api.Track
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class SearchRingtoneActivity : AppCompatActivity() {
+
+    private lateinit var inputSearch: EditText
+    private lateinit var progressBar: ProgressBar
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: TrackAdapter
+    private var exoPlayer: ExoPlayer? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_search_ringtone)
+
+        inputSearch = findViewById(R.id.inputSearch)
+        progressBar = findViewById(R.id.progressBar)
+        recyclerView = findViewById(R.id.recyclerViewTracks)
+
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
+        btnBack.setOnClickListener { finish() }
+
+        setupRecyclerView()
+        setupSearch()
+        initializePlayer()
+    }
+
+    private fun setupRecyclerView() {
+        adapter = TrackAdapter { track ->
+            onTrackClicked(track)
+        }
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
+    }
+
+    private fun setupSearch() {
+        inputSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                val query = inputSearch.text.toString().trim()
+                if (query.isNotEmpty()) {
+                    searchSongs(query)
+                }
+                true
+            } else {
+                false
+            }
+        }
+    }
+
+    private fun searchSongs(query: String) {
+        progressBar.visibility = View.VISIBLE
+        
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                // Call iTunes API
+                val response = RetrofitClient.instance.searchTracks(term = query)
+                withContext(Dispatchers.Main) {
+                    progressBar.visibility = View.GONE
+                    // Filter out tracks without audio preview
+                    val validTracks = response.results.filter { it.previewUrl != null }
+                    adapter.submitList(validTracks)
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    progressBar.visibility = View.GONE
+                    Toast.makeText(this@SearchRingtoneActivity, "Search failed", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun onTrackClicked(track: Track) {
+        // Toggle play/pause if clicking the same track
+        if (adapter.playingTrackId == track.trackId) {
+            exoPlayer?.pause()
+            adapter.setPlayingTrack(null)
+            return
+        }
+
+        // Play new track
+        track.previewUrl?.let { url ->
+            playAudio(url)
+            adapter.setPlayingTrack(track.trackId)
+            adapter.setSelectedTrack(track.trackId)
+            
+            // Return selected track info to NewAlarmActivity
+            returnSelectedTrack(track)
+        }
+    }
+
+    private fun playAudio(url: String) {
+        exoPlayer?.apply {
+            setMediaItem(MediaItem.fromUri(url))
+            prepare()
+            play()
+        }
+    }
+
+    private fun returnSelectedTrack(track: Track) {
+        // We delay returning immediately so the user can hear the preview.
+        // In a real app, you might have a dedicated "Select" button.
+        // For simplicity, we just set the result now but don't finish() immediately.
+        val resultIntent = Intent()
+        resultIntent.putExtra("EXTRA_RINGTONE_NAME", "${track.trackName} - ${track.artistName}")
+        resultIntent.putExtra("EXTRA_RINGTONE_URL", track.previewUrl)
+        setResult(Activity.RESULT_OK, resultIntent)
+    }
+
+    private fun initializePlayer() {
+        exoPlayer = ExoPlayer.Builder(this).build()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        exoPlayer?.release()
+        exoPlayer = null
+    }
+}

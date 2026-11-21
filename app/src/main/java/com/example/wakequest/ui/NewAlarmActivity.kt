@@ -13,6 +13,7 @@ import com.example.wakequest.R
 class NewAlarmActivity : AppCompatActivity() {
 
     private lateinit var textSelectedMission: TextView
+    private lateinit var textSelectedRingtone: TextView
 
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -21,6 +22,17 @@ class NewAlarmActivity : AppCompatActivity() {
             val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME")
             if (missionName != null) {
                 textSelectedMission.text = "$missionName >"
+            }
+        }
+    }
+
+    private val searchRingtoneLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val ringtoneName = result.data?.getStringExtra("EXTRA_RINGTONE_NAME")
+            if (ringtoneName != null) {
+                textSelectedRingtone.text = "$ringtoneName >"
             }
         }
     }
@@ -36,6 +48,15 @@ class NewAlarmActivity : AppCompatActivity() {
         btnSave.setOnClickListener {
             // TODO: Save alarm to database
             finish()
+        }
+
+        // Ringtone selection flow
+        val boxRingtone = findViewById<LinearLayout>(R.id.boxRingtone)
+        textSelectedRingtone = findViewById(R.id.textSelectedRingtone)
+        
+        boxRingtone?.setOnClickListener {
+            val intent = Intent(this, SearchRingtoneActivity::class.java)
+            searchRingtoneLauncher.launch(intent)
         }
 
         // Mission selection flow
