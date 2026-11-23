@@ -117,7 +117,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        handler.removeCallbacks(checkProgressRunnable)
+        handler.removeCallbacksAndMessages(null)
         if (lightSensor != null) {
             sensorManager.unregisterListener(lightDetector)
         }

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -75,7 +76,7 @@ class SearchRingtoneActivity : AppCompatActivity() {
     private fun searchSongs(query: String) {
         binding.progressBar.visibility = View.VISIBLE
         
-        CoroutineScope(Dispatchers.IO).launch {
+        lifecycleScope.launch(Dispatchers.IO) {
             try {
                 val response = RetrofitClient.instance.searchTracks(term = query)
                 withContext(Dispatchers.Main) {
@@ -134,6 +135,11 @@ class SearchRingtoneActivity : AppCompatActivity() {
         exoPlayer = ExoPlayer.Builder(this)
             .setAudioAttributes(audioAttributes, true)
             .build()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        exoPlayer?.pause()
     }
 
     override fun onDestroy() {
