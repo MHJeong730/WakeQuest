@@ -1,17 +1,16 @@
 package com.example.wakequest.ui
 
 import android.content.Context
+import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityLightMissionExecutionBinding
 import com.example.wakequest.mission.LightDetector
-import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class LightMissionExecutionActivity : AppCompatActivity() {
 
@@ -26,10 +25,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
     private var startTimeMs: Long? = null
     private var isMissionCompleted = false
 
-    private lateinit var textLuxValue: TextView
-    private lateinit var textInstruction: TextView
-    private lateinit var textMissionComplete: TextView
-    private lateinit var progressLight: CircularProgressIndicator
+    private lateinit var binding: ActivityLightMissionExecutionBinding
 
     private val handler = Handler(Looper.getMainLooper())
     private val checkProgressRunnable = object : Runnable {
@@ -40,7 +36,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
             if (startTime != null && currentLux >= targetLux) {
                 val elapsedTime = System.currentTimeMillis() - startTime
                 val progressPercentage = ((elapsedTime.toFloat() / requiredDurationMs) * 100).toInt().coerceIn(0, 100)
-                progressLight.progress = progressPercentage
+                binding.progressLight.progress = progressPercentage
 
                 if (elapsedTime >= requiredDurationMs) {
                     onMissionComplete()
@@ -48,26 +44,22 @@ class LightMissionExecutionActivity : AppCompatActivity() {
                 }
                 handler.postDelayed(this, 50L)
             } else {
-                progressLight.progress = ((currentLux / targetLux) * 100).toInt().coerceIn(0, 99)
+                binding.progressLight.progress = ((currentLux / targetLux) * 100).toInt().coerceIn(0, 99)
             }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_light_mission_execution)
-
-        textLuxValue = findViewById(R.id.textLuxValue)
-        textInstruction = findViewById(R.id.textInstruction)
-        textMissionComplete = findViewById(R.id.textMissionComplete)
-        progressLight = findViewById(R.id.progressLight)
+        binding = ActivityLightMissionExecutionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         lightSensor = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
 
         if (lightSensor == null) {
-            textLuxValue.text = "N/A"
-            textInstruction.text = "This device does not support a light sensor."
+            binding.textLuxValue.text = "N/A"
+            binding.textInstruction.text = "This device does not support a light sensor."
             return
         }
 
@@ -80,7 +72,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
         if (isMissionCompleted) return
 
         currentLux = lux
-        textLuxValue.text = "${lux.toInt()} lux"
+        binding.textLuxValue.text = "${lux.toInt()} lux"
 
         if (lux >= targetLux) {
             if (startTimeMs == null) {
@@ -90,21 +82,28 @@ class LightMissionExecutionActivity : AppCompatActivity() {
         } else {
             startTimeMs = null
             handler.removeCallbacks(checkProgressRunnable)
-            progressLight.progress = ((lux / targetLux) * 100).toInt().coerceIn(0, 99)
+            binding.progressLight.progress = ((lux / targetLux) * 100).toInt().coerceIn(0, 99)
         }
     }
 
     private fun onMissionComplete() {
         isMissionCompleted = true
         handler.removeCallbacks(checkProgressRunnable)
-        progressLight.progress = 100
+        binding.progressLight.progress = 100
 
-        textInstruction.visibility = View.GONE
-        textMissionComplete.visibility = View.VISIBLE
+        binding.textInstruction.visibility = View.GONE
+        binding.textMissionComplete.visibility = View.VISIBLE
 
         lightSensor?.let {
             sensorManager.unregisterListener(lightDetector)
         }
+
+        // Delay and navigate to success screen
+        handler.postDelayed({
+            val intent = Intent(this, SuccessActivity::class.java)
+            startActivity(intent)
+            finish()
+        }, 1500)
     }
 
     override fun onResume() {
@@ -118,7 +117,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        handler.removeCallbacks(checkProgressRunnable)
+        handler.removeCallbacksAndMessages(null)
         if (lightSensor != null) {
             sensorManager.unregisterListener(lightDetector)
         }

@@ -30,6 +30,19 @@ class NewAlarmActivity : AppCompatActivity() {
 
             selectedMissionId = missionId
             binding.textSelectedMission.text = "$missionName >"
+            binding.textSelectedMission.isSelected = true
+        }
+    }
+
+    private val searchRingtoneLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val ringtoneName = result.data?.getStringExtra("EXTRA_RINGTONE_NAME")
+            if (ringtoneName != null) {
+                binding.textSelectedRingtone.text = "$ringtoneName >"
+                binding.textSelectedRingtone.isSelected = true
+            }
         }
     }
 
@@ -71,6 +84,13 @@ class NewAlarmActivity : AppCompatActivity() {
             }
         }
 
+        // Ringtone selection flow
+        binding.boxRingtone.setOnClickListener {
+            val intent = Intent(this, SearchRingtoneActivity::class.java)
+            searchRingtoneLauncher.launch(intent)
+        }
+        
+        
         // Mission selection flow
         binding.badgeMission.setOnClickListener {
             val intent = Intent(this, ChooseMissionActivity::class.java)

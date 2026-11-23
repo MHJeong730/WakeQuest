@@ -156,9 +156,24 @@
                     android:textSize="16sp" />
             </LinearLayout>
 
+            <!-- Ringtone -->
+            <LinearLayout
+                android:id="@+id/boxRingtone"
+                android:clickable="true"
+                android:focusable="true"
+                style="@style/SettingRow">
+                <TextView style="@style/SettingTitle" android:text="Ringtone" />
+                <TextView
+                    android:id="@+id/textSelectedRingtone"
+                    style="@style/SettingValue"
+                    android:text="Morning bird >" />
+            </LinearLayout>
+
             <!-- Mission Selection (CRUCIAL) -->
             <LinearLayout
                 android:id="@+id/badgeMission"
+                android:clickable="true"
+                android:focusable="true"
                 style="@style/SettingRow"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_mission_badge"
