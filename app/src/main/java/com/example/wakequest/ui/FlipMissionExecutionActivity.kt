@@ -6,7 +6,7 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityFlipMissionExecutionBinding
 import com.example.wakequest.mission.FlipDetector
 
 class FlipMissionExecutionActivity : AppCompatActivity() {
@@ -15,10 +15,13 @@ class FlipMissionExecutionActivity : AppCompatActivity() {
     private var accelerometer: Sensor? = null
     private var proximity: Sensor? = null
     private lateinit var flipDetector: FlipDetector
+    
+    private lateinit var binding: ActivityFlipMissionExecutionBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_flip_mission_execution)
+        binding = ActivityFlipMissionExecutionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)

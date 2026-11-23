@@ -5,11 +5,9 @@ import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityShakeMissionExecutionBinding
 import com.example.wakequest.mission.ShakeDetector
-import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class ShakeMissionExecutionActivity : AppCompatActivity() {
 
@@ -20,15 +18,12 @@ class ShakeMissionExecutionActivity : AppCompatActivity() {
     private val targetShakes = 10
     private var currentShakes = 0
 
-    private lateinit var textShakeCount: TextView
-    private lateinit var progressShake: CircularProgressIndicator
+    private lateinit var binding: ActivityShakeMissionExecutionBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_shake_mission_execution)
-
-        textShakeCount = findViewById(R.id.textShakeCount)
-        progressShake = findViewById(R.id.progressShake)
+        binding = ActivityShakeMissionExecutionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // Initialize progress
         updateUI()
@@ -54,8 +49,8 @@ class ShakeMissionExecutionActivity : AppCompatActivity() {
     }
 
     private fun updateUI() {
-        textShakeCount.text = "$currentShakes / $targetShakes"
-        progressShake.progress = (currentShakes.toFloat() / targetShakes * 100).toInt()
+        binding.textShakeCount.text = "$currentShakes / $targetShakes"
+        binding.progressShake.progress = (currentShakes.toFloat() / targetShakes * 100).toInt()
     }
 
     private fun onMissionComplete() {
