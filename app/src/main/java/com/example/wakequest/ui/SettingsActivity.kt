@@ -5,17 +5,19 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wakequest.MainActivity
 import com.example.wakequest.R
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.wakequest.databinding.ActivitySettingsBinding
 
 class SettingsActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivitySettingsBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_settings)
+        binding = ActivitySettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        bottomNavigation.selectedItemId = R.id.nav_settings
-        bottomNavigation.setOnItemSelectedListener { item ->
+        binding.bottomNavigation.selectedItemId = R.id.nav_settings
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_alarms -> {
                     startActivity(Intent(this, MainActivity::class.java).apply {
