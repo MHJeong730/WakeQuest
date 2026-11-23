@@ -24,6 +24,10 @@ class ChooseMissionActivity : AppCompatActivity() {
         binding.itemWalkMission.setOnClickListener {
             returnSelectedMission("WALK", "Walk steps")
         }
+
+        binding.itemLightMission.setOnClickListener {
+            returnSelectedMission("LIGHT", "Turn on the light")
+        }
     }
 
     private fun returnSelectedMission(missionId: String, missionName: String) {
