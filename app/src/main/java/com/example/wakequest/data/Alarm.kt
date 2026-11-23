@@ -7,15 +7,10 @@ import androidx.room3.PrimaryKey
 data class Alarm(
     @PrimaryKey(autoGenerate = true) val alarmId: Int = 0,
     val alarmName : String,
-    val hour : Int,
+    val hour : Int, // in 24 hour format
     val minute : Int,
+    val isPm : Boolean,
+    val repeatDays : Set<Day> = emptySet(), // list of iterated days
+    val missionType : String,
     val isEnabled: Boolean = true
 )
-
-
-//@Entity
-//data class User(
-//    @PrimaryKey val uid: Int,
-//    @ColumnInfo(name = "first_name") val firstName: String,
-//    @ColumnInfo(name = "last_name") val lastName: String
-//)
