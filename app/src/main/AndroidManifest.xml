@@ -4,6 +4,11 @@
 
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -36,6 +41,9 @@
         <activity android:name=".ui.SearchRingtoneActivity" />
         <activity
             android:name=".ui.LightMissionExecutionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ScanMissionExecutionActivity"
             android:exported="false" />
     </application>
 
