@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- notification permission: for android 13 or higher -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- full screen intent: for alarm screen over lockscreen -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
         android:allowBackup="true"
@@ -35,7 +37,11 @@
         </activity>
         <activity android:name=".ui.ChooseMissionActivity" />
         <activity android:name=".ui.NewAlarmActivity" />
-        <activity android:name=".ui.RingingActivity" />
+        <activity
+            android:name=".ui.RingingActivity"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            tools:targetApi="27"/> <!-- showWnehLocked is api 27 or higher-->
         <activity android:name=".ui.ShakeMissionSettingsActivity" />
         <activity android:name=".ui.ShakeMissionExecutionActivity" />
         <activity android:name=".ui.WalkMissionExecutionActivity" />
