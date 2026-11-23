@@ -6,7 +6,9 @@ import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 
-@Database(entities = [Alarm::class], version = 1)
+// version 1 : set up real alarm class
+// version2 : ringtone was added,
+@Database(entities = [Alarm::class], version = 2) //
 @ColumnTypeConverters(DayTypeConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
@@ -21,7 +23,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "wakequest_db"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

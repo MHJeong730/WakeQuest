@@ -16,7 +16,7 @@ interface AlarmDao {
     suspend fun getAlarmById(id: Int): Alarm?
 
     @Insert
-    suspend fun addAlarm(alarm : Alarm)
+    suspend fun addAlarm(alarm : Alarm) : Long // it returns
 
     @Update
     suspend fun updateAlarm(alarm: Alarm)

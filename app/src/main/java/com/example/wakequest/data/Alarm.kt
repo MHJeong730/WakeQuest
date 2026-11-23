@@ -12,5 +12,7 @@ data class Alarm(
     val isPm : Boolean,
     val repeatDays : Set<Day> = emptySet(), // list of iterated days
     val missionType : String,
-    val isEnabled: Boolean = true
+    val isEnabled: Boolean = true,
+    val ringtoneName: String? = null, // alarm sound name. null if user did not select custom ringtone
+    val ringtoneUrl: String? = null // alarm sound url. null if user did not select custom ringtone
 )

@@ -20,6 +20,8 @@ class NewAlarmActivity : AppCompatActivity() {
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
     private var selectedMissionId: String = "SHAKE" // default mission is selected, so the selectedMissionId is "SHAKE"
+    private var selectedRingtoneName: String? = null   // a variable to store the selected ringtone name
+    private var selectedRingtoneUrl: String? = null    // a variable to store the selected ringtone url
 
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -39,7 +41,11 @@ class NewAlarmActivity : AppCompatActivity() {
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             val ringtoneName = result.data?.getStringExtra("EXTRA_RINGTONE_NAME")
+            val ringtoneUrl = result.data?.getStringExtra("EXTRA_RINGTONE_URL")
+
             if (ringtoneName != null) {
+                selectedRingtoneName = ringtoneName
+                selectedRingtoneUrl = ringtoneUrl
                 binding.textSelectedRingtone.text = "$ringtoneName >"
                 binding.textSelectedRingtone.isSelected = true
             }
@@ -72,7 +78,9 @@ class NewAlarmActivity : AppCompatActivity() {
                 minute = minute,
                 isPm = isPm,
                 repeatDays = selectedDays,
-                missionType = selectedMissionId
+                missionType = selectedMissionId,
+                ringtoneName = selectedRingtoneName ,
+                ringtoneUrl = selectedRingtoneUrl
             )
 
             lifecycleScope.launch(Dispatchers.IO) { // start new coroutine so that the screen do not stop
