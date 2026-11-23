@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.wakequest.alarm.AlarmScheduler
 import com.example.wakequest.data.Alarm
 import com.example.wakequest.data.AppDatabase
 import com.example.wakequest.data.Day
@@ -85,7 +86,14 @@ class NewAlarmActivity : AppCompatActivity() {
 
             lifecycleScope.launch(Dispatchers.IO) { // start new coroutine so that the screen do not stop
                 val db = AppDatabase.getDatabase(applicationContext)
-                db.alarmDao().addAlarm(newAlarm)
+                val generatedId = db.alarmDao().addAlarm(newAlarm)
+                
+                val savedAlarm = newAlarm.copy(alarmId = generatedId.toInt())
+                val alarmScheduler = AlarmScheduler(applicationContext)
+                if (savedAlarm.isEnabled) {
+                    alarmScheduler.schedule(savedAlarm)
+                }
+
                 withContext(Dispatchers.Main) {
                     finish()
                 }

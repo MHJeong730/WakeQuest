@@ -1,10 +1,17 @@
 package com.example.wakequest
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.wakequest.alarm.AlarmNotificationHelper
 import com.example.wakequest.data.Alarm
 import com.example.wakequest.data.AppDatabase
 import com.example.wakequest.databinding.ActivityMainBinding
@@ -21,10 +28,24 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var alarmAdapter: AlarmAdapter
 
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            Log.d(TAG, "POST_NOTIFICATIONS permission granted")
+        } else {
+            Log.w(TAG, "POST_NOTIFICATIONS permission denied")
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Setup Notification Channel & Request Permission
+        AlarmNotificationHelper.createNotificationChannel(this)
+        checkAndRequestNotificationPermission()
 
         // Setup RecyclerView & Adapter
         setupRecyclerView()
@@ -56,6 +77,18 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 else -> false
+            }
+        }
+    }
+
+    private fun checkAndRequestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
     }
@@ -92,5 +125,9 @@ class MainActivity : AppCompatActivity() {
             val updatedAlarm = alarm.copy(isEnabled = isChecked)
             db.alarmDao().updateAlarm(updatedAlarm)
         }
+    }
+
+    companion object {
+        private const val TAG = "MainActivity"
     }
 }
