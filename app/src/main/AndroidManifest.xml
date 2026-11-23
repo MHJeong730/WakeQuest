@@ -37,11 +37,7 @@
         </activity>
         <activity android:name=".ui.ChooseMissionActivity" />
         <activity android:name=".ui.NewAlarmActivity" />
-        <activity
-            android:name=".ui.RingingActivity"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            tools:targetApi="27"/> <!-- showWnehLocked is api 27 or higher-->
+        <activity android:name=".ui.RingingActivity" />
         <activity android:name=".ui.ShakeMissionSettingsActivity" />
         <activity android:name=".ui.ShakeMissionExecutionActivity" />
         <activity android:name=".ui.WalkMissionExecutionActivity" />
