@@ -21,7 +21,8 @@
 - **ring alarm(partial)** : the alarm rings once, without ringtone. can turn off alarm with missions
 
 ### Mingyeong Kim (MK)
-- *(Team member will fill in implemented technical components)*
+- **Scan Mission (CameraX + ML Kit):** Camera preview with runtime permission, and barcode scanning that completes the mission when the scanned value matches a registered value (hard-coded dummy for now).
+- **Mission Selection:** Added the light mission to the mission selection screen.
 
 ---
 
@@ -36,4 +37,5 @@
 2. **(ongoing) finish implementing the ring alarm feature**, so that the alarm rings with ringtone and the repeated alarms can be done properly
 
 ### Mingyeong Kim (MK)
-- *(Team member will fill in ongoing issues or discussion topics)*
+1. **Device testing:** Barcode scanning still needs to be tested on a physical device.
+2. **Registered code storage:** The registered value is a dummy; storing it per alarm needs a database field to be decided with the Room owner.
