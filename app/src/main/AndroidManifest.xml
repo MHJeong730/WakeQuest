@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -32,6 +33,7 @@
         <activity android:name=".ui.FlipMissionExecutionActivity" />
         <activity android:name=".ui.SuccessActivity" />
         <activity android:name=".ui.SettingsActivity" />
+        <activity android:name=".ui.SearchRingtoneActivity" />
         <activity
             android:name=".ui.LightMissionExecutionActivity"
             android:exported="false" />

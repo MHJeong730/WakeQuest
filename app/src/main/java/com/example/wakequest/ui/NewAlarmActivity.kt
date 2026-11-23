@@ -9,10 +9,11 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityNewAlarmBinding
 
 class NewAlarmActivity : AppCompatActivity() {
 
-    private lateinit var textSelectedMission: TextView
+    private lateinit var binding: ActivityNewAlarmBinding
 
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -20,29 +21,42 @@ class NewAlarmActivity : AppCompatActivity() {
         if (result.resultCode == Activity.RESULT_OK) {
             val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME")
             if (missionName != null) {
-                textSelectedMission.text = "$missionName >"
+                binding.textSelectedMission.text = "$missionName >"
+                binding.textSelectedMission.isSelected = true
+            }
+        }
+    }
+
+    private val searchRingtoneLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val ringtoneName = result.data?.getStringExtra("EXTRA_RINGTONE_NAME")
+            if (ringtoneName != null) {
+                binding.textSelectedRingtone.text = "$ringtoneName >"
+                binding.textSelectedRingtone.isSelected = true
             }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_new_alarm)
+        binding = ActivityNewAlarmBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val btnCancel = findViewById<ImageView>(R.id.btnCancel)
-        btnCancel.setOnClickListener { finish() }
+        binding.btnCancel.setOnClickListener { finish() }
 
-        val btnSave = findViewById<TextView>(R.id.btnSave)
-        btnSave.setOnClickListener {
+        binding.btnSave.setOnClickListener {
             // TODO: Save alarm to database
             finish()
         }
 
-        // Mission selection flow
-        val boxMission = findViewById<LinearLayout>(R.id.badgeMission)
-        textSelectedMission = findViewById(R.id.textSelectedMission)
-        
-        boxMission?.setOnClickListener {
+        binding.boxRingtone.setOnClickListener {
+            val intent = Intent(this, SearchRingtoneActivity::class.java)
+            searchRingtoneLauncher.launch(intent)
+        }
+
+        binding.badgeMission.setOnClickListener {
             val intent = Intent(this, ChooseMissionActivity::class.java)
             chooseMissionLauncher.launch(intent)
         }
