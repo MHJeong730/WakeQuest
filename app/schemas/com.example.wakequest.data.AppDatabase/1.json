@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "c464f3a657e2e22bdf324e60dd6a1c0e",
+    "identityHash": "1cc9a66cd52dd232d7a58a11cddbdf9e",
     "entities": [
       {
         "tableName": "Alarm",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`alarmId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `alarmName` TEXT NOT NULL, `hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `isEnabled` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`alarmId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `alarmName` TEXT NOT NULL, `hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `isPm` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, `missionType` TEXT NOT NULL, `isEnabled` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "alarmId",
@@ -33,6 +33,24 @@
             "notNull": true
           },
           {
+            "fieldPath": "isPm",
+            "columnName": "isPm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "repeatDays",
+            "columnName": "repeatDays",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "missionType",
+            "columnName": "missionType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
             "fieldPath": "isEnabled",
             "columnName": "isEnabled",
             "affinity": "INTEGER",
@@ -49,7 +67,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c464f3a657e2e22bdf324e60dd6a1c0e')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1cc9a66cd52dd232d7a58a11cddbdf9e')"
     ]
   }
 }

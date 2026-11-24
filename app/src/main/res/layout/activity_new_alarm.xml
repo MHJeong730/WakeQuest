@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     android:background="@color/background_light"
     android:orientation="vertical"
-    tools:context=".NewAlarmActivity">
+    tools:context=".ui.NewAlarmActivity"
+    android:fitsSystemWindows="true">
 
     <!-- Top App Bar -->
     <com.google.android.material.appbar.AppBarLayout
@@ -61,18 +62,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Time Picker Area (Simplified for mock) -->
-            <TextView
-                android:layout_width="match_parent"
+            <!-- Time Picker Area -->
+            <TimePicker
+                android:id="@+id/timePicker"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                android:gravity="center"
-                android:text="06 : 30"
-                android:textColor="@color/text_primary"
-                android:textSize="72sp"
-                android:fontFamily="sans-serif-light" />
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:timePickerMode="spinner" />
 
             <TextView
+                android:id="@+id/textRemainingTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -89,13 +89,40 @@
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp">
 
-                <TextView style="@style/DayChip.Active" android:text="M" />
-                <TextView style="@style/DayChip.Active" android:text="T" />
-                <TextView style="@style/DayChip.Active" android:text="W" />
-                <TextView style="@style/DayChip.Active" android:text="T" />
-                <TextView style="@style/DayChip.Active" android:text="F" />
-                <TextView style="@style/DayChip.Inactive" android:text="S" />
-                <TextView style="@style/DayChip.Inactive" android:text="S" />
+                <TextView
+                    android:id="@+id/mon"
+                    style="@style/DayChip"
+                    android:text="M" />
+
+                <TextView
+                    android:id="@+id/tue"
+                    style="@style/DayChip"
+                    android:text="T" />
+
+                <TextView
+                    android:id="@+id/wed"
+                    style="@style/DayChip"
+                    android:text="W" />
+
+                <TextView
+                    android:id="@+id/thu"
+                    style="@style/DayChip"
+                    android:text="T" />
+
+                <TextView
+                    android:id="@+id/fri"
+                    style="@style/DayChip"
+                    android:text="F" />
+
+                <TextView
+                    android:id="@+id/sat"
+                    style="@style/DayChip"
+                    android:text="S" />
+
+                <TextView
+                    android:id="@+id/sun"
+                    style="@style/DayChip"
+                    android:text="S" />
             </LinearLayout>
 
             <View
@@ -105,11 +132,28 @@
                 android:layout_marginTop="32dp"
                 android:background="@color/divider_color" />
 
-            <!-- Settings List -->
-            <!-- Label -->
+            <!-- Label (Alarm Name) -->
             <LinearLayout style="@style/SettingRow">
-                <TextView style="@style/SettingTitle" android:text="Label" />
-                <TextView style="@style/SettingValue" android:text="Gym day >" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="Label"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+                <EditText
+                    android:id="@+id/editAlarmName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:autofillHints="name"
+                    android:background="@null"
+                    android:gravity="end"
+                    android:hint="Gym day"
+                    android:inputType="text"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <!-- Ringtone -->
