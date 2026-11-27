@@ -27,7 +27,10 @@ class SettingsActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_stats -> {
-                    // TODO: Navigate to StatsActivity
+                    startActivity(Intent(this, StatsActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
+                    finish()
                     true
                 }
                 R.id.nav_settings -> true
