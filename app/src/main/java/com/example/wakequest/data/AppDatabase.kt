@@ -12,18 +12,18 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
 
     companion object {
-        @Volatile
-        private var INSTANCE: AppDatabase? = null
+        private val INSTANCES = java.util.concurrent.ConcurrentHashMap<String, AppDatabase>()
 
-        fun getDatabase(context: Context): AppDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AppDatabase::class.java,
-                    "wakequest_db"
-                ).build()
-                INSTANCE = instance
-                instance
+        fun getDatabase(context: Context, userId: String? = null): AppDatabase {
+            val dbName = if (userId.isNullOrEmpty()) "wakequest_db" else "wakequest_db_$userId"
+            return INSTANCES.getOrPut(dbName) {
+                synchronized(this) {
+                    Room.databaseBuilder(
+                        context.applicationContext,
+                        AppDatabase::class.java,
+                        dbName
+                    ).build()
+                }
             }
         }
     }

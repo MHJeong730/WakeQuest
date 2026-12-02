@@ -8,8 +8,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.data.Alarm
-import com.example.wakequest.data.AppDatabase
 import com.example.wakequest.data.Day
+import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityNewAlarmBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -76,8 +76,8 @@ class NewAlarmActivity : AppCompatActivity() {
             )
 
             lifecycleScope.launch(Dispatchers.IO) { // start new coroutine so that the screen do not stop
-                val db = AppDatabase.getDatabase(applicationContext)
-                db.alarmDao().addAlarm(newAlarm)
+                val repository = SyncRepository(applicationContext)
+                repository.addAlarm(newAlarm)
                 withContext(Dispatchers.Main) {
                     finish()
                 }
