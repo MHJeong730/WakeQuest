@@ -12,5 +12,9 @@ data class Alarm(
     val isPm : Boolean,
     val repeatDays : Set<Day> = emptySet(), // list of iterated days
     val missionType : String,
-    val isEnabled: Boolean = true
+    val isEnabled: Boolean = true,
+    val syncId: String = java.util.UUID.randomUUID().toString(),
+    val ringtoneName: String? = null,
+    val ringtoneUrl: String? = null,
+    val ringtoneLocalPath: String? = null
 )

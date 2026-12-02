@@ -17,4 +17,7 @@
     <color name="text_primary">#1D1D1D</color>
     <color name="text_secondary">#757575</color>
     <color name="divider_color">#E0E0E0</color>
+
+    <color name="chip_inactive_bg">#EEEEEE</color>
+    <color name="icon_bg_tint">#1A0B1021</color>
 </resources>

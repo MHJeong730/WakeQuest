@@ -2,19 +2,29 @@ package com.example.wakequest.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
-import com.example.wakequest.R
+import com.example.wakequest.data.StatsRepository
+import com.example.wakequest.databinding.ActivitySuccessBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SuccessActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivitySuccessBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_success)
+        binding = ActivitySuccessBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Record successful wake-up event
+        lifecycleScope.launch(Dispatchers.IO) {
+            StatsRepository(applicationContext).recordWakeup(missionType = "Shake", isSuccess = true)
+        }
         
-        val btnDone = findViewById<Button>(R.id.btnDone)
-        btnDone.setOnClickListener {
+        binding.btnDone.setOnClickListener {
             // Return to main screen, clearing backstack
             val intent = Intent(this, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

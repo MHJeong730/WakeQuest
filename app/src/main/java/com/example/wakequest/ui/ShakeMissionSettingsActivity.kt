@@ -1,20 +1,19 @@
 package com.example.wakequest.ui
 
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.wakequest.R
+import com.example.wakequest.databinding.ActivityShakeMissionSettingsBinding
 
 class ShakeMissionSettingsActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityShakeMissionSettingsBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_shake_mission_settings)
+        binding = ActivityShakeMissionSettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        // Close button (Cancel) - Assuming you add ID btnBack to the Toolbar's ImageView
-        val btnBack = findViewById<ImageView>(R.id.btnBack)
-        btnBack?.setOnClickListener {
+        binding.btnBack.setOnClickListener {
             finish()
         }
     }

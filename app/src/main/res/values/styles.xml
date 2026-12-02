@@ -20,7 +20,7 @@
 
     <style name="DayChip.Inactive" parent="DayChip">
         <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:backgroundTint">#EEEEEE</item>
+        <item name="android:backgroundTint">@color/chip_inactive_bg</item>
     </style>
 
     <!-- Settings List Rows -->

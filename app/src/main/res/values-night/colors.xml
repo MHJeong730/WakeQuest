@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- WakeQuest Brand Colors -->
+    <!-- In dark mode, bottom navigation uses these. We make them readable against dark surfaces -->
+    <color name="wakequest_navy">#E0E5FF</color> <!-- Lighter variant for contrast on dark background -->
+    <color name="wakequest_orange">#FF8A8A</color> <!-- Slightly desaturated vibrant orange for dark mode -->
+    <color name="wakequest_orange_light">#3A1E1E</color> <!-- Dark reddish-brown for subtle background instead of white-ish -->
+
+    <!-- UI Surface Colors (Dark Mode Base) -->
+    <color name="background_light">#121212</color> <!-- Dark background -->
+    <color name="surface_card">#1E1E1E</color> <!-- Dark surface for cards/bottom nav -->
+
+    <!-- Text Colors -->
+    <color name="text_primary">#E0E0E0</color> <!-- Light text -->
+    <color name="text_secondary">#9E9E9E</color> <!-- Lighter gray for secondary -->
+    <color name="divider_color">#333333</color> <!-- Dark gray divider -->
+
+    <color name="chip_inactive_bg">#333333</color>
+    <color name="icon_bg_tint">#33E0E5FF</color>
+</resources>

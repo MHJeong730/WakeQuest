@@ -47,23 +47,35 @@
                 android:textSize="14sp"
                 android:fontFamily="sans-serif-medium" />
 
-            <LinearLayout style="@style/SettingRow">
+            <LinearLayout
+                android:id="@+id/rowEmergencySnooze"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
                 <TextView style="@style/SettingTitle" android:text="Emergency snooze" />
-                <TextView style="@style/SettingValue" android:text="1x 5 min >" />
+                <TextView android:id="@+id/textSnoozeValue" style="@style/SettingValue" android:text="1x 5 min >" />
             </LinearLayout>
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
 
-            <LinearLayout style="@style/SettingRow">
+            <LinearLayout
+                android:id="@+id/rowMissionTimeout"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
                 <TextView style="@style/SettingTitle" android:text="Mission timeout" />
-                <TextView style="@style/SettingValue" android:text="10 min >" />
+                <TextView android:id="@+id/textTimeoutValue" style="@style/SettingValue" android:text="10 min >" />
             </LinearLayout>
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
 
-            <LinearLayout style="@style/SettingRow">
+            <LinearLayout
+                android:id="@+id/rowBackupMission"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
                 <TextView style="@style/SettingTitle" android:text="Backup mission after" />
-                <TextView style="@style/SettingValue" android:text="3 min >" />
+                <TextView android:id="@+id/textBackupValue" style="@style/SettingValue" android:text="3 min >" />
             </LinearLayout>
 
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
@@ -71,6 +83,7 @@
             <LinearLayout style="@style/SettingRow">
                 <TextView style="@style/SettingTitle" android:text="Gradual volume" />
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchGradualVolume"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true" />
@@ -91,9 +104,37 @@
             <LinearLayout style="@style/SettingRow">
                 <TextView style="@style/SettingTitle" android:text="Dark mode" />
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchDarkMode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false" />
+            </LinearLayout>
+
+            <!-- Section: Account -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_account"
+                android:textColor="@color/wakequest_orange"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:id="@+id/rowAccount"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView
+                    android:id="@+id/textAccountAction"
+                    style="@style/SettingTitle"
+                    android:text="@string/action_login_signup" />
+                <TextView
+                    android:id="@+id/textUserEmail"
+                    style="@style/SettingValue"
+                    android:text="" />
             </LinearLayout>
 
         </LinearLayout>
@@ -104,7 +145,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         app:itemIconTint="@color/wakequest_navy"
         app:itemTextColor="@color/wakequest_navy"
         app:menu="@menu/bottom_nav_menu"

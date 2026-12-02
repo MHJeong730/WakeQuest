@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/wakequest_navy"
+    android:background="#0B1021"
     android:fitsSystemWindows="true"> <!-- 기획안 취지에 맞게 알람 화면은 완전한 다크 네이비 -->
 
     <!-- Subtitle (Day/Date) -->
@@ -12,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
-        android:text="Gym day • Wed, Oct 7"
+        tools:text="Gym day • Wed, Oct 7"
         android:textColor="@color/white"
         android:textSize="14sp"
         android:alpha="0.7"
@@ -27,7 +28,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="sans-serif-medium"
-        android:text="06:30"
+        tools:text="06:30"
         android:textColor="@color/white"
         android:textSize="80sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -75,7 +76,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Shake phone 10x"
+            tools:text="Shake phone 10x"
             android:textColor="@color/wakequest_orange"
             android:textSize="24sp"
             android:fontFamily="sans-serif-bold" />

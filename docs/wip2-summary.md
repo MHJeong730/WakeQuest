@@ -3,7 +3,7 @@
 **Project Title:** WakeQuest ("The alarm that stops only when you move")  
 **Platform:** Android 15+ (API 35+), Kotlin, Material 3  
 **Team Members:** Geon Kim (GK), Jeong Minhee (JM), Mingyeong Kim (MK)  
-**Date:** November 2026  
+**Date:** November 24, 2026  
 
 ---
 
@@ -16,10 +16,13 @@
 - **UI/UX Polish & Bug Fixes:** Resolved FAB and BottomNavigation layout overlaps using `ConstraintLayout` constraints, fixed text truncation using marquee effects, and polished Activity result contracts for smooth data passing.
 
 ### Jeong Minhee (JM)
-- *(Team member will fill in implemented technical components)*
+- **save alarm feature** : can save alarm with selected time, alarm name, mission, and ringtone
+- **link the alarm to RecyclerView** : the saved alarm is listed on the main page
+- **ring alarm(partial)** : the alarm rings once, without ringtone. can turn off alarm with missions
 
 ### Mingyeong Kim (MK)
-- *(Team member will fill in implemented technical components)*
+- **Scan Mission (CameraX + ML Kit):** Camera preview with runtime permission, and barcode scanning that completes the mission when the scanned value matches a registered value (hard-coded dummy for now).
+- **Mission Selection:** Added the light mission to the mission selection screen.
 
 ---
 
@@ -30,7 +33,9 @@
 2. **UI Responsiveness:** Verifying touch targets and marquee text behavior across various screen densities.
 
 ### Jeong Minhee (JM)
-- *(Team member will fill in ongoing issues or discussion topics)*
+1. **(issues) alarm permission differs depends on sdk version** : is it okay to make our application to run on the agreed environment?
+2. **(ongoing) finish implementing the ring alarm feature**, so that the alarm rings with ringtone and the repeated alarms can be done properly
 
 ### Mingyeong Kim (MK)
-- *(Team member will fill in ongoing issues or discussion topics)*
+1. **Device testing:** Barcode scanning still needs to be tested on a physical device.
+2. **Registered code storage:** The registered value is a dummy; storing it per alarm needs a database field to be decided with the Room owner.

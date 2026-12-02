@@ -11,6 +11,7 @@ import java.util.Locale
 class AlarmAdapter(
     private var alarmList: List<Alarm> = emptyList(),
     private val onToggleAlarm: (Alarm, Boolean) -> Unit = { _, _ -> },
+    private val onClickAlarm: ((Alarm) -> Unit)? = null,
     private val onDeleteAlarm: ((Alarm) -> Unit)? = null
 ) : RecyclerView.Adapter<AlarmAdapter.AlarmViewHolder>() {
 
@@ -56,14 +57,25 @@ class AlarmAdapter(
             }
             binding.textDaysLabel.text = daysLabelText
 
-            // 3. Format Mission Badge
-            binding.textMissionName.text = alarm.missionType
+            // 3. Format Mission Badge (Map ID to readable name)
+            binding.textMissionName.text = when(alarm.missionType) {
+                "SHAKE" -> "Shake phone"
+                "WALK" -> "Walk steps"
+                "LIGHT" -> "Catch the light"
+                "FLIP" -> "Flip face-down"
+                else -> alarm.missionType
+            }
 
             // 4. Set Switch listener safely without recursive triggers
             binding.switchAlarm.setOnCheckedChangeListener(null)
             binding.switchAlarm.isChecked = alarm.isEnabled
             binding.switchAlarm.setOnCheckedChangeListener { _, isChecked ->
                 onToggleAlarm(alarm, isChecked)
+            }
+
+            // Click row to edit
+            binding.root.setOnClickListener {
+                onClickAlarm?.invoke(alarm)
             }
 
             // Long click to delete if callback provided
