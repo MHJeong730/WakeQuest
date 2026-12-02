@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.wakequest.data.Alarm
 import com.example.wakequest.data.Day
 import com.example.wakequest.databinding.ItemAlarmCardBinding
+import com.example.wakequest.mission.MissionCatalog
 import java.util.Locale
 
 class AlarmAdapter(
@@ -57,14 +58,9 @@ class AlarmAdapter(
             }
             binding.textDaysLabel.text = daysLabelText
 
-            // 3. Format Mission Badge (Map ID to readable name)
-            binding.textMissionName.text = when(alarm.missionType) {
-                "SHAKE" -> "Shake phone"
-                "WALK" -> "Walk steps"
-                "LIGHT" -> "Catch the light"
-                "FLIP" -> "Flip face-down"
-                else -> alarm.missionType
-            }
+            // 3. Format Mission Badge (ID → 표시 이름)
+            binding.textMissionName.text =
+                MissionCatalog.displayName(binding.root.context, alarm.missionType)
 
             // 4. Set Switch listener safely without recursive triggers
             binding.switchAlarm.setOnCheckedChangeListener(null)

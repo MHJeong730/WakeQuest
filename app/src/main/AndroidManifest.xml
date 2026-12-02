@@ -40,6 +40,7 @@
         <activity android:name=".ui.SuccessActivity" />
         <activity android:name=".ui.SettingsActivity" />
         <activity android:name=".ui.AuthActivity" />
+        <activity android:name=".ui.SignUpActivity" />
         <activity android:name=".ui.StatsActivity" />
         <activity android:name=".ui.SearchRingtoneActivity" />
         <activity
