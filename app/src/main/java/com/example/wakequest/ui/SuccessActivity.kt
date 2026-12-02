@@ -3,8 +3,12 @@ package com.example.wakequest.ui
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
+import com.example.wakequest.data.StatsRepository
 import com.example.wakequest.databinding.ActivitySuccessBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SuccessActivity : AppCompatActivity() {
 
@@ -14,6 +18,11 @@ class SuccessActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySuccessBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Record successful wake-up event
+        lifecycleScope.launch(Dispatchers.IO) {
+            StatsRepository(applicationContext).recordWakeup(missionType = "Shake", isSuccess = true)
+        }
         
         binding.btnDone.setOnClickListener {
             // Return to main screen, clearing backstack

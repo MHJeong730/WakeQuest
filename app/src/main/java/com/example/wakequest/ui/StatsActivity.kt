@@ -7,9 +7,14 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
 import com.example.wakequest.R
+import com.example.wakequest.data.StatsRepository
 import com.example.wakequest.databinding.ActivityStatsBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -48,8 +53,24 @@ class StatsActivity : AppCompatActivity() {
                 else -> false
             }
         }
-        
-        // TODO: In the future, the Room DB data will be loaded here to update textStreakCount and DayChips.
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadStatsData()
+    }
+
+    private fun loadStatsData() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val summary = StatsRepository(applicationContext).getStatsSummary()
+            withContext(Dispatchers.Main) {
+                binding.textStreakCount.text = "${summary.streakCount} Days 🔥"
+                binding.textTotalWakeups.text = summary.totalWakeups.toString()
+                binding.textFavMission.text = summary.favoriteMission
+                binding.textAvgTime.text = summary.avgTime
+                binding.textSnoozeRate.text = summary.snoozeRate
+            }
+        }
     }
 
     private fun shareStatsImage() {

@@ -6,10 +6,11 @@ import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 
-@Database(entities = [Alarm::class], version = 1)
+@Database(entities = [Alarm::class, WakeRecord::class], version = 2)
 @ColumnTypeConverters(DayTypeConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
+    abstract fun wakeRecordDao(): WakeRecordDao
 
     companion object {
         private val INSTANCES = java.util.concurrent.ConcurrentHashMap<String, AppDatabase>()
@@ -22,7 +23,7 @@ abstract class AppDatabase : RoomDatabase() {
                         context.applicationContext,
                         AppDatabase::class.java,
                         dbName
-                    ).build()
+                    ).fallbackToDestructiveMigration().build()
                 }
             }
         }
