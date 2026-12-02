@@ -24,11 +24,22 @@
             android:layout_height="?attr/actionBarSize"
             app:title="Statistics"
             app:titleTextAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-            app:titleTextColor="@color/text_primary" />
+            app:titleTextColor="@color/text_primary">
+
+            <ImageView
+                android:id="@+id/btnShare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:src="@android:drawable/ic_menu_share"
+                app:tint="@color/text_primary" />
+        </androidx.appcompat.widget.Toolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
+        android:id="@+id/scrollViewStats"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
@@ -39,6 +50,7 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
+            android:id="@+id/statsContentLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -48,6 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -82,6 +95,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -116,6 +131,46 @@
                         <TextView style="@style/DayChip.Inactive" android:text="S" />
 
                     </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Detailed Stats Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/SettingRow" android:minHeight="48dp">
+                        <TextView style="@style/SettingTitle" android:text="Total Wake-ups" />
+                        <TextView android:id="@+id/textTotalWakeups" style="@style/SettingValue" android:text="12" android:textColor="@color/wakequest_orange" android:textStyle="bold" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
+
+                    <LinearLayout style="@style/SettingRow" android:minHeight="48dp">
+                        <TextView style="@style/SettingTitle" android:text="Favorite Mission" />
+                        <TextView android:id="@+id/textFavMission" style="@style/SettingValue" android:text="Shake" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
+
+                    <LinearLayout style="@style/SettingRow" android:minHeight="48dp">
+                        <TextView style="@style/SettingTitle" android:text="Avg. Wake-up Time" />
+                        <TextView android:id="@+id/textAvgTime" style="@style/SettingValue" android:text="06:45 AM" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
+
+                    <LinearLayout style="@style/SettingRow" android:minHeight="48dp">
+                        <TextView style="@style/SettingTitle" android:text="Snooze Rate" />
+                        <TextView android:id="@+id/textSnoozeRate" style="@style/SettingValue" android:text="15%" />
+                    </LinearLayout>
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
