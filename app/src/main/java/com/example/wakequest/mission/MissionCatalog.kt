@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import com.example.wakequest.R
 import com.example.wakequest.ui.FlipMissionExecutionActivity
 import com.example.wakequest.ui.LightMissionExecutionActivity
+import com.example.wakequest.ui.MathMissionActivity
 import com.example.wakequest.ui.ShakeMissionExecutionActivity
 import com.example.wakequest.ui.WalkMissionExecutionActivity
 
@@ -44,8 +45,12 @@ enum class MissionType(
         "FLIP", R.string.mission_flip, R.string.mission_flip_sub,
         FlipMissionExecutionActivity::class.java,
         listOf(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_PROXIMITY)
+    ),
+    MATH(
+        "MATH", R.string.mission_math, R.string.mission_math_sub,
+        MathMissionActivity::class.java,
+        emptyList()
     )
-    // PR-B(§B-1)에서 FLIP 항목 끝에 쉼표를 붙이고 MATH 항목을 추가한다.
 }
 
 object MissionCatalog {
