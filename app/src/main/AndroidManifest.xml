@@ -35,6 +35,7 @@
         <activity android:name=".ui.SettingsActivity" />
         <activity android:name=".ui.StatsActivity" />
         <activity android:name=".ui.SearchRingtoneActivity" />
+        <activity android:name=".ui.AuthActivity" />
         <activity
             android:name=".ui.LightMissionExecutionActivity"
             android:exported="false" />

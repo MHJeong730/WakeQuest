@@ -97,6 +97,23 @@
                     android:checked="false" />
             </LinearLayout>
 
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
+
+            <LinearLayout
+                android:id="@+id/rowLogin"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView
+                    android:id="@+id/textLoginStatus"
+                    style="@style/SettingTitle"
+                    android:text="Login / Sign Up" />
+                <TextView
+                    android:id="@+id/textUserEmail"
+                    style="@style/SettingValue"
+                    android:text="" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 

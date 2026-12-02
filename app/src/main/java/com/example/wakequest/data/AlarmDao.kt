@@ -15,7 +15,7 @@ interface AlarmDao {
     @Query("SELECT * FROM alarm WHERE alarmId = :id")
     suspend fun getAlarmById(id: Int): Alarm?
 
-    @Insert
+    @Insert(onConflict = androidx.room3.OnConflictStrategy.REPLACE)
     suspend fun addAlarm(alarm : Alarm)
 
     @Update
