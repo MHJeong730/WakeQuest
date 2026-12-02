@@ -91,6 +91,7 @@
             <LinearLayout style="@style/SettingRow">
                 <TextView style="@style/SettingTitle" android:text="Dark mode" />
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchDarkMode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false" />
@@ -104,7 +105,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         app:itemIconTint="@color/wakequest_navy"
         app:itemTextColor="@color/wakequest_navy"
         app:menu="@menu/bottom_nav_menu"

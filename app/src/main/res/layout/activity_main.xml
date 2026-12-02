@@ -47,7 +47,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         app:itemIconTint="@color/wakequest_navy"
         app:itemTextColor="@color/wakequest_navy"
         app:menu="@menu/bottom_nav_menu"
