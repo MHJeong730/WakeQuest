@@ -115,7 +115,7 @@ class RingingActivity : AppCompatActivity() {
             .build()
 
         exoPlayer = ExoPlayer.Builder(this)
-            .setAudioAttributes(audioAttributes, true)
+            .setAudioAttributes(audioAttributes, false)
             .build()
             
         exoPlayer?.apply {
