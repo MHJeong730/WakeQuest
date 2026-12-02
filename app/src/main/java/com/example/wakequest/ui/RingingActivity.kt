@@ -12,7 +12,9 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import com.example.wakequest.data.AppDatabase
+import com.example.wakequest.data.SettingsRepository
 import com.example.wakequest.databinding.ActivityRingingBinding
+import com.example.wakequest.mission.BackupMissionTimer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -72,6 +74,7 @@ class RingingActivity : AppCompatActivity() {
         
         binding.btnEmergencySnooze.setOnClickListener {
             // TODO: Implement Snooze logic in AlarmScheduler
+            BackupMissionTimer.cancel()
             exoPlayer?.stop()
             finish() 
         }
@@ -103,6 +106,9 @@ class RingingActivity : AppCompatActivity() {
 
                     // Play Ringtone
                     playRingtone(alarm.ringtoneUrl)
+
+                    val backupMinutes = SettingsRepository(applicationContext).getBackupAfterMinutes()
+                    BackupMissionTimer.start(applicationContext, alarmId, backupMinutes)
                 }
             }
         }

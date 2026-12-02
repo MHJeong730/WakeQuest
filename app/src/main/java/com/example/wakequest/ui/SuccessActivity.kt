@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
 import com.example.wakequest.data.StatsRepository
 import com.example.wakequest.databinding.ActivitySuccessBinding
+import com.example.wakequest.mission.BackupMissionTimer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -18,6 +19,8 @@ class SuccessActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySuccessBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        BackupMissionTimer.cancel()
 
         // Record successful wake-up event
         lifecycleScope.launch(Dispatchers.IO) {
