@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">WakeQuest</string>
+    <string name="title_login">Login</string>
+    <string name="title_signup">Sign Up</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_signup">Sign Up</string>
+    <string name="text_dont_have_account">Don\'t have an account? </string>
+    <string name="text_already_have_account">Already have an account? </string>
+    <string name="msg_login_success">Login successful</string>
+    <string name="msg_signup_success">Sign up successful</string>
+    <string name="msg_logout_success">Logged out successfully</string>
+    <string name="msg_empty_fields">Please enter email and password</string>
+    <string name="msg_invalid_email">Please enter a valid email address</string>
+    <string name="msg_short_password">Password must be at least 6 characters</string>
+    <string name="section_account">Account</string>
+    <string name="action_login_signup">Login / Sign Up</string>
+    <string name="action_logout">Log Out</string>
 </resources>

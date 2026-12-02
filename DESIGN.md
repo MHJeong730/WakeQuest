@@ -7,6 +7,8 @@ This is the team's shared design document. It records the WakeQuest app's screen
   - Permission setup -> Alarm list -> New alarm -> Choose mission -> Mission settings
 - **When it rings:**
   - Ringing screen -> Mission screen -> Success
+- **Account & Settings:**
+  - Settings -> Account section -> AuthActivity (Login/Sign Up)
 - **Additional access paths:** Alarms, Stats, and Settings can be reached through the bottom navigation.
 
 ## 2. Design System

@@ -97,6 +97,33 @@
                     android:checked="false" />
             </LinearLayout>
 
+            <!-- Section: Account -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_account"
+                android:textColor="@color/wakequest_orange"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:id="@+id/rowAccount"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView
+                    android:id="@+id/textAccountAction"
+                    style="@style/SettingTitle"
+                    android:text="@string/action_login_signup" />
+                <TextView
+                    android:id="@+id/textUserEmail"
+                    style="@style/SettingValue"
+                    android:text="" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
