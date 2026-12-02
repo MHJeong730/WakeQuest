@@ -28,6 +28,10 @@ class ChooseMissionActivity : AppCompatActivity() {
         binding.itemLightMission.setOnClickListener {
             returnSelectedMission("LIGHT", "Turn on the light")
         }
+
+        binding.itemScanMission.setOnClickListener {
+            returnSelectedMission("SCAN", "Scan a code")
+        }
     }
 
     private fun returnSelectedMission(missionId: String, missionName: String) {
