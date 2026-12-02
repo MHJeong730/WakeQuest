@@ -48,7 +48,9 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_alarms -> true
                 R.id.nav_stats -> {
-                    // TODO: Navigate to StatsActivity
+                    startActivity(Intent(this, com.example.wakequest.ui.StatsActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    })
                     true
                 }
                 R.id.nav_settings -> {
