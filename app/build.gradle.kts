@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
 
     id("com.google.devtools.ksp")
     id("androidx.room3")
@@ -55,6 +56,11 @@ dependencies {
 
     // Glide for image loading (Album Art)
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth.ktx)
+    implementation(libs.firebase.firestore.ktx)
     
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
