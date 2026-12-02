@@ -6,7 +6,7 @@ import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 
-@Database(entities = [Alarm::class, WakeRecord::class], version = 2)
+@Database(entities = [Alarm::class, WakeRecord::class], version = 3)
 @ColumnTypeConverters(DayTypeConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao

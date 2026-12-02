@@ -11,6 +11,8 @@ data class AlarmDto(
     var repeatDays: List<String> = emptyList(),
     var missionType: String = "",
     @get:PropertyName("isEnabled") @set:PropertyName("isEnabled") var isEnabled: Boolean = true,
+    var ringtoneName: String? = null,
+    var ringtoneUrl: String? = null,
     var updatedAt: Long = System.currentTimeMillis()
 ) {
     fun toAlarm(localId: Int = 0): Alarm {
@@ -26,14 +28,17 @@ data class AlarmDto(
             isPm = isPm,
             repeatDays = daysSet,
             missionType = missionType,
-            isEnabled = isEnabled
+            isEnabled = isEnabled,
+            syncId = docId,
+            ringtoneName = ringtoneName,
+            ringtoneUrl = ringtoneUrl
         )
     }
 
     companion object {
-        fun fromAlarm(alarm: Alarm, docId: String = alarm.alarmId.toString()): AlarmDto {
+        fun fromAlarm(alarm: Alarm): AlarmDto {
             return AlarmDto(
-                docId = docId,
+                docId = alarm.syncId,
                 alarmName = alarm.alarmName,
                 hour = alarm.hour,
                 minute = alarm.minute,
@@ -41,6 +46,8 @@ data class AlarmDto(
                 repeatDays = alarm.repeatDays.map { it.name },
                 missionType = alarm.missionType,
                 isEnabled = alarm.isEnabled,
+                ringtoneName = alarm.ringtoneName,
+                ringtoneUrl = alarm.ringtoneUrl,
                 updatedAt = System.currentTimeMillis()
             )
         }
