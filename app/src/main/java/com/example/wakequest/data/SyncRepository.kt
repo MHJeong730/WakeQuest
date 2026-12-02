@@ -1,16 +1,15 @@
 package com.example.wakequest.data
 
 import android.content.Context
-import com.google.firebase.auth.ktx.auth
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
 class SyncRepository(context: Context) {
 
     private val alarmDao = AppDatabase.getDatabase(context).alarmDao()
-    private val firestore = Firebase.firestore
-    private val auth = Firebase.auth
+    private val firestore = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
     suspend fun getAllAlarms(): List<Alarm> {
         val user = auth.currentUser
