@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.wakequest.data.Alarm
+import com.example.wakequest.data.SettingsRepository
 import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityMainBinding
 import com.example.wakequest.ui.AlarmAdapter
@@ -26,9 +27,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Apply Dark Mode setting on app start
-        val sharedPref = getSharedPreferences("wakequest_prefs", Context.MODE_PRIVATE)
-        val isDarkModeOn = sharedPref.getBoolean("DARK_MODE", false)
-        if (isDarkModeOn) {
+        val settingsRepo = SettingsRepository(this)
+        if (settingsRepo.isDarkModeEnabled()) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         } else {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)

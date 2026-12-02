@@ -6,32 +6,34 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
 import com.example.wakequest.R
+import com.example.wakequest.data.SettingsRepository
 import com.example.wakequest.databinding.ActivitySettingsBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+    private lateinit var settingsRepository: SettingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        settingsRepository = SettingsRepository(this)
+
         // Setup Dark Mode Switch
-        val sharedPref = getSharedPreferences("wakequest_prefs", Context.MODE_PRIVATE)
-        val isDarkModeOn = sharedPref.getBoolean("DARK_MODE", false)
-        binding.switchDarkMode.isChecked = isDarkModeOn
+        binding.switchDarkMode.isChecked = settingsRepository.isDarkModeEnabled()
         
         binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
-            sharedPref.edit().putBoolean("DARK_MODE", isChecked).apply()
-            if (isChecked) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            lifecycleScope.launch(Dispatchers.IO) {
+                settingsRepository.setDarkModeEnabled(isChecked)
             }
         }
 
@@ -74,6 +76,12 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateAccountUI(FirebaseAuth.getInstance().currentUser)
+        lifecycleScope.launch(Dispatchers.IO) {
+            settingsRepository.syncCloudSettings()
+            kotlinx.coroutines.withContext(Dispatchers.Main) {
+                binding.switchDarkMode.isChecked = settingsRepository.isDarkModeEnabled()
+            }
+        }
     }
 
     private fun updateAccountUI(user: FirebaseUser?) {
