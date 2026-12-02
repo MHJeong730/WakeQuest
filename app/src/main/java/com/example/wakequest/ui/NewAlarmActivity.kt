@@ -4,9 +4,11 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.wakequest.AlarmTimeCalculator
 import com.example.wakequest.data.Alarm
 import com.example.wakequest.data.Day
 import com.example.wakequest.data.SyncRepository
@@ -14,6 +16,7 @@ import com.example.wakequest.databinding.ActivityNewAlarmBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.ZonedDateTime
 
 class NewAlarmActivity : AppCompatActivity() {
 
@@ -56,16 +59,21 @@ class NewAlarmActivity : AppCompatActivity() {
         // Setup Day Toggles
         setupDayToggles()
 
+        // Setup TimePicker listener for Remaining Time update
+        binding.timePicker.setOnTimeChangedListener { _, _, _ ->
+            updateRemainingTime()
+        }
+
         binding.btnSave.setOnClickListener {
-            // 1. read time from TimePicker (in 24-hour format 0..23)
-            val hour24 = binding.timePicker.hour // 0..23
+            val hour24 = binding.timePicker.hour
             val minute = binding.timePicker.minute
             val isPm = hour24 >= 12
-
-            // 2. read label text from EditText
             val alarmName = binding.editAlarmName.text.toString().ifEmpty { "Alarm" }
-
-            // 3. Create Alarm entity (storing hour in 24-hour format) & save to Room DB
+            
+            // Calculate exact target time for toast
+            val targetTime = AlarmTimeCalculator.calculateNextAlarmTime(hour24, minute, selectedDays)
+            val remainingText = AlarmTimeCalculator.formatRemainingTime(targetTime)
+            
             val newAlarm = Alarm(
                 alarmName = alarmName,
                 hour = hour24,
@@ -75,10 +83,11 @@ class NewAlarmActivity : AppCompatActivity() {
                 missionType = selectedMissionId
             )
 
-            lifecycleScope.launch(Dispatchers.IO) { // start new coroutine so that the screen do not stop
+            lifecycleScope.launch(Dispatchers.IO) { 
                 val repository = SyncRepository(applicationContext)
                 repository.addAlarm(newAlarm)
                 withContext(Dispatchers.Main) {
+                    Toast.makeText(this@NewAlarmActivity, remainingText, Toast.LENGTH_LONG).show()
                     finish()
                 }
             }
@@ -96,6 +105,18 @@ class NewAlarmActivity : AppCompatActivity() {
             val intent = Intent(this, ChooseMissionActivity::class.java)
             chooseMissionLauncher.launch(intent)
         }
+        
+        // Initial remaining time
+        updateRemainingTime()
+    }
+
+    private fun updateRemainingTime() {
+        val targetTime = AlarmTimeCalculator.calculateNextAlarmTime(
+            binding.timePicker.hour,
+            binding.timePicker.minute,
+            selectedDays
+        )
+        binding.textRemainingTime.text = AlarmTimeCalculator.formatRemainingTime(targetTime)
     }
 
     private fun setupDayToggles() {
@@ -118,6 +139,7 @@ class NewAlarmActivity : AppCompatActivity() {
                     selectedDays.add(day)
                     textView.isSelected = true
                 }
+                updateRemainingTime()
             }
         }
     }
