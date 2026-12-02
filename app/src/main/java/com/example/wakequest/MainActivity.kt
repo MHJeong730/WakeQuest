@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.wakequest.data.Alarm
-import com.example.wakequest.data.AppDatabase
+import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityMainBinding
 import com.example.wakequest.ui.AlarmAdapter
 import com.example.wakequest.ui.NewAlarmActivity
@@ -22,6 +22,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var alarmAdapter: AlarmAdapter
+    private lateinit var syncRepository: SyncRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Apply Dark Mode setting on app start
@@ -36,6 +37,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        syncRepository = SyncRepository(this)
 
         // Setup RecyclerView & Adapter
         setupRecyclerView()
@@ -91,8 +94,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadAlarmsFromDatabase() {
         lifecycleScope.launch(Dispatchers.IO) {
-            val db = AppDatabase.getDatabase(applicationContext)
-            val alarms = db.alarmDao().getAllAlarm()
+            val alarms = syncRepository.getAllAlarms()
             withContext(Dispatchers.Main) {
                 alarmAdapter.submitList(alarms)
             }
@@ -101,9 +103,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun toggleAlarmState(alarm: Alarm, isChecked: Boolean) {
         lifecycleScope.launch(Dispatchers.IO) {
-            val db = AppDatabase.getDatabase(applicationContext)
             val updatedAlarm = alarm.copy(isEnabled = isChecked)
-            db.alarmDao().updateAlarm(updatedAlarm)
+            syncRepository.updateAlarm(updatedAlarm)
         }
     }
 }
