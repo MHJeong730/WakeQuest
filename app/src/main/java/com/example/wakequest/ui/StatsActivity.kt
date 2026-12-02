@@ -1,11 +1,17 @@
 package com.example.wakequest.ui
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.FileProvider
 import com.example.wakequest.MainActivity
 import com.example.wakequest.R
 import com.example.wakequest.databinding.ActivityStatsBinding
+import java.io.File
+import java.io.FileOutputStream
 
 class StatsActivity : AppCompatActivity() {
 
@@ -15,6 +21,10 @@ class StatsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityStatsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        
+        binding.btnShare.setOnClickListener {
+            shareStatsImage()
+        }
 
         // Setup Bottom Navigation
         binding.bottomNavigation.selectedItemId = R.id.nav_stats
@@ -40,5 +50,43 @@ class StatsActivity : AppCompatActivity() {
         }
         
         // TODO: In the future, the Room DB data will be loaded here to update textStreakCount and DayChips.
+    }
+
+    private fun shareStatsImage() {
+        // Create a bitmap from the ScrollView containing stats
+        val view = binding.scrollViewStats
+        val bitmap = Bitmap.createBitmap(view.width, view.getChildAt(0).height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val bg = view.background
+        if (bg != null) {
+            bg.draw(canvas)
+        } else {
+            canvas.drawColor(getColor(R.color.background_light))
+        }
+        view.draw(canvas)
+
+        // Save bitmap to cache directory
+        try {
+            val cachePath = File(cacheDir, "images")
+            cachePath.mkdirs()
+            val file = File(cachePath, "wakequest_stats.png")
+            val stream = FileOutputStream(file)
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            stream.close()
+
+            // Get URI using FileProvider
+            val contentUri: Uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+
+            // Create share intent
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_STREAM, contentUri)
+                putExtra(Intent.EXTRA_TEXT, "🔥 I'm crushing my wake-up goals on WakeQuest! #WakeQuest")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(shareIntent, "Share your WakeQuest Stats"))
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 }
