@@ -99,15 +99,17 @@ class StatsActivity : AppCompatActivity() {
             val contentUri: Uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
 
             // Create share intent
+            val shareText = "🔥 WakeQuest Stats: ${binding.textStreakCount.text} | Total Wakeups: ${binding.textTotalWakeups.text} #WakeQuest"
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, contentUri)
-                putExtra(Intent.EXTRA_TEXT, "🔥 I'm crushing my wake-up goals on WakeQuest! #WakeQuest")
+                putExtra(Intent.EXTRA_TEXT, shareText)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             startActivity(Intent.createChooser(shareIntent, "Share your WakeQuest Stats"))
         } catch (e: Exception) {
-            e.printStackTrace()
+            android.util.Log.e("StatsActivity", "Failed to share stats image: ${e.message}", e)
+            android.widget.Toast.makeText(this, "Failed to share stats", android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 }
