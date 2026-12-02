@@ -11,8 +11,13 @@ object BackupMissionTimer {
     private val handler = Handler(Looper.getMainLooper())
     private var currentAlarmId: Int? = null
     private var timerRunnable: Runnable? = null
+    var onMissionCompleted: (() -> Unit)? = null
 
-    fun start(context: Context, alarmId: Int, delayMinutes: Int) {
+    fun start(context: Context, alarmId: Int, delayMinutes: Int, onMissionCompleted: (() -> Unit)? = null) {
+        if (onMissionCompleted != null) {
+            this.onMissionCompleted = onMissionCompleted
+        }
+
         if (currentAlarmId == alarmId && timerRunnable != null) {
             return
         }
@@ -32,6 +37,10 @@ object BackupMissionTimer {
 
         timerRunnable = runnable
         handler.postDelayed(runnable, delayMs)
+    }
+
+    fun notifyMissionCompleted() {
+        onMissionCompleted?.invoke()
     }
 
     fun cancel() {

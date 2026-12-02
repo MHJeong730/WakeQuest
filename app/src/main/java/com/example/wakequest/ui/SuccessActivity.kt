@@ -20,6 +20,7 @@ class SuccessActivity : AppCompatActivity() {
         binding = ActivitySuccessBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        BackupMissionTimer.notifyMissionCompleted()
         BackupMissionTimer.cancel()
 
         // Record successful wake-up event

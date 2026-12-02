@@ -108,6 +108,10 @@ class RingingActivity : AppCompatActivity() {
                     playRingtone(alarm.ringtoneUrl)
 
                     val backupMinutes = SettingsRepository(applicationContext).getBackupAfterMinutes()
+                    BackupMissionTimer.onMissionCompleted = {
+                        exoPlayer?.stop()
+                        finish()
+                    }
                     BackupMissionTimer.start(applicationContext, alarmId, backupMinutes)
                 }
             }
@@ -141,6 +145,7 @@ class RingingActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        BackupMissionTimer.onMissionCompleted = null
         exoPlayer?.release()
         exoPlayer = null
     }
