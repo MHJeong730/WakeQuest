@@ -22,6 +22,7 @@ class ShakeMissionExecutionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityShakeMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

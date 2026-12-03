@@ -17,6 +17,7 @@ class MathMissionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityMathMissionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

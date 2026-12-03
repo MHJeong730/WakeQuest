@@ -20,6 +20,7 @@ class FlipMissionExecutionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityFlipMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

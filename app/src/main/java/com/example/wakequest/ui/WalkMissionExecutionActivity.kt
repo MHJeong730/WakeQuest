@@ -22,6 +22,7 @@ class WalkMissionExecutionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityWalkMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

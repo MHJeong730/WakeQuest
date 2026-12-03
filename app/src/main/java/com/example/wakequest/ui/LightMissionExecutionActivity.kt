@@ -51,6 +51,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityLightMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
