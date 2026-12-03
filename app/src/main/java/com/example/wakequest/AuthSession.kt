@@ -2,7 +2,6 @@ package com.example.wakequest
 
 import android.content.Context
 import com.example.wakequest.data.SettingsRepository
-import com.example.wakequest.ring.AlarmRingService
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,11 +18,10 @@ object AuthSession {
         }
     }
 
-    /** 로그아웃: 계정 알람 예약 해제 → 로그아웃 → 게스트 알람 재예약. */
+    /** 로그아웃: 계정 알람 예약 해제 → 로그아웃 → 게스트 알람 다시 예약 (울리고 있는 알람은 그대로 둔다). */
     suspend fun signOut(context: Context, uid: String) {
         val app = context.applicationContext
         withContext(Dispatchers.IO) { AlarmScheduler(app).cancelAll(uid) }
-        AlarmRingService.stopForOwner(app, uid)   // 그 계정의 알람이 울리고 있으면 끈다
         FirebaseAuth.getInstance().signOut()
         withContext(Dispatchers.IO) { AlarmScheduler(app).rescheduleAll(null) }
     }
