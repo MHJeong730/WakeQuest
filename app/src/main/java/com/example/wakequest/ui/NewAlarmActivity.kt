@@ -18,6 +18,7 @@ import com.example.wakequest.data.RingtoneCache
 import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityNewAlarmBinding
 import com.example.wakequest.mission.MissionCatalog
+import com.example.wakequest.mission.MissionHost
 import com.example.wakequest.mission.MissionType
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,8 @@ class NewAlarmActivity : AppCompatActivity() {
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
     private var selectedMissionId: String = MissionType.SHAKE.id
+    private var selectedMissionTarget: Int = 0      // 0 = 미션 기본값
+    private var selectedMissionLevel: Int = 1
     private var selectedRingtoneName: String? = null
     private var selectedRingtoneUrl: String? = null
 
@@ -39,7 +42,10 @@ class NewAlarmActivity : AppCompatActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            selectedMissionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: MissionType.SHAKE.id
+            val data = result.data ?: return@registerForActivityResult
+            selectedMissionId = data.getStringExtra(ChooseMissionActivity.EXTRA_MISSION_ID) ?: MissionType.SHAKE.id
+            selectedMissionTarget = data.getIntExtra(MissionHost.EXTRA_TARGET, 0)
+            selectedMissionLevel = data.getIntExtra(MissionHost.EXTRA_LEVEL, 1)
             showSelectedMission()
         }
     }
@@ -53,8 +59,7 @@ class NewAlarmActivity : AppCompatActivity() {
             if (ringtoneName != null) {
                 selectedRingtoneName = ringtoneName
                 selectedRingtoneUrl = ringtoneUrl
-                binding.textSelectedRingtone.text = "$ringtoneName >"
-                binding.textSelectedRingtone.isSelected = true
+                showSelectedRingtone()
             }
         }
     }
@@ -74,9 +79,15 @@ class NewAlarmActivity : AppCompatActivity() {
             searchRingtoneLauncher.launch(Intent(this, SearchRingtoneActivity::class.java))
         }
         binding.badgeMission.setOnClickListener {
-            chooseMissionLauncher.launch(Intent(this, ChooseMissionActivity::class.java))
+            chooseMissionLauncher.launch(
+                Intent(this, ChooseMissionActivity::class.java)
+                    .putExtra(ChooseMissionActivity.EXTRA_MISSION_ID, selectedMissionId)
+                    .putExtra(MissionHost.EXTRA_TARGET, selectedMissionTarget)
+                    .putExtra(MissionHost.EXTRA_LEVEL, selectedMissionLevel)
+            )
         }
 
+        showSelectedRingtone()
         showSelectedMission()
         updateRemainingTime()
 
@@ -104,6 +115,9 @@ class NewAlarmActivity : AppCompatActivity() {
             isPm = hour24 >= 12,
             repeatDays = selectedDays.toSet(),
             missionType = selectedMissionId,
+            missionTarget = selectedMissionTarget,
+            missionLevel = selectedMissionLevel,
+            vibrate = binding.switchVibrate.isChecked,
             ringtoneName = selectedRingtoneName,
             ringtoneUrl = selectedRingtoneUrl,
             ringtoneLocalPath = if (base == null || ringtoneChanged) null else base.ringtoneLocalPath,
@@ -137,8 +151,16 @@ class NewAlarmActivity : AppCompatActivity() {
     }
 
     private fun showSelectedMission() {
-        binding.textSelectedMission.text = "${MissionCatalog.displayName(this, selectedMissionId)} >"
+        binding.textSelectedMission.text =
+            "${MissionCatalog.configLabel(this, selectedMissionId, selectedMissionTarget)} >"
         binding.textSelectedMission.isSelected = true
+    }
+
+    /** 링톤을 고르지 않았으면 앱 기본음 "Morning bird"가 울린다. */
+    private fun showSelectedRingtone() {
+        val name = selectedRingtoneName ?: getString(R.string.ringtone_default)
+        binding.textSelectedRingtone.text = "$name >"
+        binding.textSelectedRingtone.isSelected = true
     }
 
     private fun updateRemainingTime() {
@@ -193,15 +215,16 @@ class NewAlarmActivity : AppCompatActivity() {
             binding.editAlarmName.setText(alarm.alarmName)
             binding.timePicker.hour = alarm.hour
             binding.timePicker.minute = alarm.minute
+            binding.switchVibrate.isChecked = alarm.vibrate
             selectedMissionId = alarm.missionType
+            selectedMissionTarget = alarm.missionTarget
+            selectedMissionLevel = alarm.missionLevel
             selectedRingtoneName = alarm.ringtoneName
             selectedRingtoneUrl = alarm.ringtoneUrl
-            if (!alarm.ringtoneName.isNullOrEmpty()) {
-                binding.textSelectedRingtone.text = "${alarm.ringtoneName} >"
-            }
             selectedDays.clear()
             selectedDays.addAll(alarm.repeatDays)
             refreshDayChipsUI()
+            showSelectedRingtone()
             showSelectedMission()
             updateRemainingTime()
             binding.btnSave.isEnabled = true
