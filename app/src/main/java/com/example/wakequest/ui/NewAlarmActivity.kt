@@ -8,37 +8,39 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.wakequest.AlarmScheduler
 import com.example.wakequest.AlarmTimeCalculator
+import com.example.wakequest.AppScope
+import com.example.wakequest.R
 import com.example.wakequest.data.Alarm
 import com.example.wakequest.data.Day
+import com.example.wakequest.data.RingtoneCache
 import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityNewAlarmBinding
+import com.example.wakequest.mission.MissionCatalog
+import com.example.wakequest.mission.MissionType
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.ZonedDateTime
 
 class NewAlarmActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
-    private var selectedMissionId: String = "SHAKE"
+    private var selectedMissionId: String = MissionType.SHAKE.id
     private var selectedRingtoneName: String? = null
     private var selectedRingtoneUrl: String? = null
-    
-    private var existingAlarmId: Int = -1
-    private var existingSyncId: String? = null
+
+    private var editingAlarmId: Int = -1
+    private var loadedAlarm: Alarm? = null   // 수정 모드에서 DB에서 읽은 원본
 
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val missionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: "SHAKE"
-            val missionName = result.data?.getStringExtra("EXTRA_MISSION_NAME") ?: "Shake phone"
-
-            selectedMissionId = missionId
-            binding.textSelectedMission.text = "$missionName >"
-            binding.textSelectedMission.isSelected = true
+            selectedMissionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: MissionType.SHAKE.id
+            showSelectedMission()
         }
     }
 
@@ -62,76 +64,81 @@ class NewAlarmActivity : AppCompatActivity() {
         binding = ActivityNewAlarmBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        existingAlarmId = intent.getIntExtra("EXTRA_ALARM_ID", -1)
-        existingSyncId = intent.getStringExtra("EXTRA_SYNC_ID")
+        editingAlarmId = intent.getIntExtra(EXTRA_ALARM_ID, -1)
 
         binding.btnCancel.setOnClickListener { finish() }
-
-        // Setup Day Toggles
         setupDayToggles()
-
-        if (existingAlarmId != -1) {
-            loadExistingAlarm(existingAlarmId)
+        binding.timePicker.setOnTimeChangedListener { _, _, _ -> updateRemainingTime() }
+        binding.btnSave.setOnClickListener { saveAlarm() }
+        binding.boxRingtone.setOnClickListener {
+            searchRingtoneLauncher.launch(Intent(this, SearchRingtoneActivity::class.java))
+        }
+        binding.badgeMission.setOnClickListener {
+            chooseMissionLauncher.launch(Intent(this, ChooseMissionActivity::class.java))
         }
 
-        // Setup TimePicker listener for Remaining Time update
-        binding.timePicker.setOnTimeChangedListener { _, _, _ ->
-            updateRemainingTime()
+        showSelectedMission()
+        updateRemainingTime()
+
+        if (editingAlarmId != -1) {
+            // 기존 값을 다 읽기 전에 저장을 누르면 새 알람으로 저장되는 것을 막는다.
+            binding.btnSave.isEnabled = false
+            loadExistingAlarm(editingAlarmId)
         }
+    }
 
-        binding.btnSave.setOnClickListener {
-            val hour24 = binding.timePicker.hour
-            val minute = binding.timePicker.minute
-            val isPm = hour24 >= 12
-            val alarmName = binding.editAlarmName.text.toString().ifEmpty { "Alarm" }
-            
-            // Calculate exact target time for toast
-            val targetTime = AlarmTimeCalculator.calculateNextAlarmTime(hour24, minute, selectedDays)
-            val remainingText = AlarmTimeCalculator.formatRemainingTime(targetTime)
-            
-            val alarmToSave = Alarm(
-                alarmId = if (existingAlarmId != -1) existingAlarmId else 0,
-                syncId = existingSyncId ?: java.util.UUID.randomUUID().toString(),
-                alarmName = alarmName,
-                hour = hour24,
-                minute = minute,
-                isPm = isPm,
-                repeatDays = selectedDays,
-                missionType = selectedMissionId,
-                ringtoneName = selectedRingtoneName,
-                ringtoneUrl = selectedRingtoneUrl,
-                isEnabled = true
-            )
+    private fun saveAlarm() {
+        val hour24 = binding.timePicker.hour
+        val minute = binding.timePicker.minute
+        val alarmName = binding.editAlarmName.text.toString().ifEmpty { "Alarm" }
+        val base = loadedAlarm
+        val ringtoneChanged = base != null && base.ringtoneUrl != selectedRingtoneUrl
 
-            lifecycleScope.launch(Dispatchers.IO) { 
-                val repository = SyncRepository(applicationContext)
-                if (existingAlarmId != -1) {
+        val alarmToSave = (base ?: Alarm(
+            alarmName = alarmName, hour = hour24, minute = minute,
+            isPm = hour24 >= 12, missionType = selectedMissionId
+        )).copy(
+            alarmName = alarmName,
+            hour = hour24,
+            minute = minute,
+            isPm = hour24 >= 12,
+            repeatDays = selectedDays.toSet(),
+            missionType = selectedMissionId,
+            ringtoneName = selectedRingtoneName,
+            ringtoneUrl = selectedRingtoneUrl,
+            ringtoneLocalPath = if (base == null || ringtoneChanged) null else base.ringtoneLocalPath,
+            isEnabled = true
+        )
+        val remainingText = AlarmTimeCalculator.formatRemainingTime(
+            AlarmTimeCalculator.calculateNextAlarmTime(hour24, minute, alarmToSave.repeatDays)
+        )
+        binding.btnSave.isEnabled = false
+        val appContext = applicationContext
+
+        lifecycleScope.launch {
+            val repository = SyncRepository(appContext)
+            val saved = withContext(Dispatchers.IO) {
+                if (base != null) {
+                    if (ringtoneChanged) RingtoneCache.deleteFile(base.ringtoneLocalPath)
                     repository.updateAlarm(alarmToSave)
+                    alarmToSave
                 } else {
-                    repository.addAlarm(alarmToSave)
-                }
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@NewAlarmActivity, remainingText, Toast.LENGTH_LONG).show()
-                    finish()
+                    repository.addAlarm(alarmToSave)   // 실제 alarmId가 들어간 객체
                 }
             }
-        }
+            val uid = FirebaseAuth.getInstance().currentUser?.uid
+            val scheduled = AlarmScheduler(appContext).schedule(saved, uid)
+            AppScope.io.launch { RingtoneCache.ensureCached(appContext, uid, saved) }
 
-        // Ringtone selection flow
-        binding.boxRingtone.setOnClickListener {
-            val intent = Intent(this, SearchRingtoneActivity::class.java)
-            searchRingtoneLauncher.launch(intent)
+            val message = if (scheduled) remainingText else getString(R.string.msg_exact_alarm_needed)
+            Toast.makeText(this@NewAlarmActivity, message, Toast.LENGTH_LONG).show()
+            finish()
         }
-        
-        
-        // Mission selection flow
-        binding.badgeMission.setOnClickListener {
-            val intent = Intent(this, ChooseMissionActivity::class.java)
-            chooseMissionLauncher.launch(intent)
-        }
-        
-        // Initial remaining time
-        updateRemainingTime()
+    }
+
+    private fun showSelectedMission() {
+        binding.textSelectedMission.text = "${MissionCatalog.displayName(this, selectedMissionId)} >"
+        binding.textSelectedMission.isSelected = true
     }
 
     private fun updateRemainingTime() {
@@ -143,18 +150,18 @@ class NewAlarmActivity : AppCompatActivity() {
         binding.textRemainingTime.text = AlarmTimeCalculator.formatRemainingTime(targetTime)
     }
 
-    private fun setupDayToggles() {
-        val dayMap: Map<TextView, Day> = mapOf(
-            binding.mon to Day.MONDAY,
-            binding.tue to Day.TUESDAY,
-            binding.wed to Day.WEDNESDAY,
-            binding.thu to Day.THURSDAY,
-            binding.fri to Day.FRIDAY,
-            binding.sat to Day.SATURDAY,
-            binding.sun to Day.SUNDAY
-        )
+    private fun dayViews(): Map<TextView, Day> = mapOf(
+        binding.mon to Day.MONDAY,
+        binding.tue to Day.TUESDAY,
+        binding.wed to Day.WEDNESDAY,
+        binding.thu to Day.THURSDAY,
+        binding.fri to Day.FRIDAY,
+        binding.sat to Day.SATURDAY,
+        binding.sun to Day.SUNDAY
+    )
 
-        dayMap.forEach { (textView, day) ->
+    private fun setupDayToggles() {
+        dayViews().forEach { (textView, day) ->
             textView.setOnClickListener {
                 if (selectedDays.contains(day)) {
                     selectedDays.remove(day)
@@ -168,46 +175,40 @@ class NewAlarmActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadExistingAlarm(id: Int) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            val repository = SyncRepository(applicationContext)
-            val alarms = repository.getAllAlarms()
-            val alarm = alarms.find { it.alarmId == id }
-            if (alarm != null) {
-                withContext(Dispatchers.Main) {
-                    binding.editAlarmName.setText(alarm.alarmName)
-                    binding.timePicker.hour = alarm.hour
-                    binding.timePicker.minute = alarm.minute
-                    selectedMissionId = alarm.missionType
-                    selectedRingtoneName = alarm.ringtoneName
-                    selectedRingtoneUrl = alarm.ringtoneUrl
+    private fun refreshDayChipsUI() {
+        dayViews().forEach { (textView, day) -> textView.isSelected = selectedDays.contains(day) }
+    }
 
-                    if (!alarm.ringtoneName.isNullOrEmpty()) {
-                        binding.textSelectedRingtone.text = "${alarm.ringtoneName} >"
-                    }
-
-                    selectedDays.clear()
-                    selectedDays.addAll(alarm.repeatDays)
-
-                    refreshDayChipsUI()
-                    updateRemainingTime()
-                }
+    /** 동기화 없이 로컬 DB에서 읽는다. */
+    private fun loadExistingAlarm(alarmId: Int) {
+        lifecycleScope.launch {
+            val alarm = withContext(Dispatchers.IO) {
+                SyncRepository(applicationContext).getLocalAlarm(alarmId)
             }
+            if (alarm == null) {
+                finish()
+                return@launch
+            }
+            loadedAlarm = alarm
+            binding.editAlarmName.setText(alarm.alarmName)
+            binding.timePicker.hour = alarm.hour
+            binding.timePicker.minute = alarm.minute
+            selectedMissionId = alarm.missionType
+            selectedRingtoneName = alarm.ringtoneName
+            selectedRingtoneUrl = alarm.ringtoneUrl
+            if (!alarm.ringtoneName.isNullOrEmpty()) {
+                binding.textSelectedRingtone.text = "${alarm.ringtoneName} >"
+            }
+            selectedDays.clear()
+            selectedDays.addAll(alarm.repeatDays)
+            refreshDayChipsUI()
+            showSelectedMission()
+            updateRemainingTime()
+            binding.btnSave.isEnabled = true
         }
     }
 
-    private fun refreshDayChipsUI() {
-        val dayMap: Map<TextView, Day> = mapOf(
-            binding.mon to Day.MONDAY,
-            binding.tue to Day.TUESDAY,
-            binding.wed to Day.WEDNESDAY,
-            binding.thu to Day.THURSDAY,
-            binding.fri to Day.FRIDAY,
-            binding.sat to Day.SATURDAY,
-            binding.sun to Day.SUNDAY
-        )
-        dayMap.forEach { (textView, day) ->
-            textView.isSelected = selectedDays.contains(day)
-        }
+    companion object {
+        const val EXTRA_ALARM_ID = "EXTRA_ALARM_ID"
     }
 }

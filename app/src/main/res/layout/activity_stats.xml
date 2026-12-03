@@ -122,13 +122,13 @@
                         android:orientation="horizontal"
                         android:gravity="center">
 
-                        <TextView style="@style/DayChip.Active" android:text="M" />
-                        <TextView style="@style/DayChip.Active" android:text="T" />
-                        <TextView style="@style/DayChip.Active" android:text="W" />
-                        <TextView style="@style/DayChip.Inactive" android:text="T" />
-                        <TextView style="@style/DayChip.Inactive" android:text="F" />
-                        <TextView style="@style/DayChip.Inactive" android:text="S" />
-                        <TextView style="@style/DayChip.Inactive" android:text="S" />
+                        <TextView android:id="@+id/chipMon" style="@style/DayChip.Inactive" android:text="M" />
+                        <TextView android:id="@+id/chipTue" style="@style/DayChip.Inactive" android:text="T" />
+                        <TextView android:id="@+id/chipWed" style="@style/DayChip.Inactive" android:text="W" />
+                        <TextView android:id="@+id/chipThu" style="@style/DayChip.Inactive" android:text="T" />
+                        <TextView android:id="@+id/chipFri" style="@style/DayChip.Inactive" android:text="F" />
+                        <TextView android:id="@+id/chipSat" style="@style/DayChip.Inactive" android:text="S" />
+                        <TextView android:id="@+id/chipSun" style="@style/DayChip.Inactive" android:text="S" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -182,7 +182,7 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         app:itemIconTint="@color/wakequest_navy"
         app:itemTextColor="@color/wakequest_navy"
         app:menu="@menu/bottom_nav_menu"

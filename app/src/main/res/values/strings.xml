@@ -17,4 +17,62 @@
     <string name="section_account">Account</string>
     <string name="action_login_signup">Login / Sign Up</string>
     <string name="action_logout">Log Out</string>
+
+    <!-- Missions -->
+    <string name="mission_shake">Shake phone</string>
+    <string name="mission_shake_sub">Accelerometer</string>
+    <string name="mission_walk">Walk steps</string>
+    <string name="mission_walk_sub">Step counter</string>
+    <string name="mission_light">Turn on the light</string>
+    <string name="mission_light_sub">Light sensor</string>
+    <string name="mission_flip">Flip face-down</string>
+    <string name="mission_flip_sub">Accelerometer + proximity</string>
+    <string name="mission_math">Math problems</string>
+    <string name="mission_math_sub">Backup mission</string>
+    <string name="mission_unavailable">This mission isn\'t available on this device</string>
+
+    <!-- Sign up / login -->
+    <string name="hint_nickname">Nickname</string>
+    <string name="hint_password_confirm">Confirm password</string>
+    <string name="msg_empty_nickname">Please enter a nickname</string>
+    <string name="msg_password_mismatch">Passwords do not match</string>
+    <string name="msg_email_in_use">This email is already registered</string>
+    <string name="msg_weak_password">Please choose a stronger password</string>
+    <string name="msg_wrong_credentials">Incorrect email or password</string>
+    <string name="msg_network_error">Network error. Check your connection</string>
+    <string name="msg_auth_failed">Something went wrong. Please try again</string>
+    <string name="msg_signup_done_login">Sign up complete. Please log in</string>
+
+    <!-- Alarm permissions -->
+    <string name="msg_exact_alarm_needed">Allow \"Alarms &amp; reminders\" so alarms ring on time</string>
+    <string name="msg_fullscreen_needed">Allow full-screen notifications so the alarm screen can appear</string>
+    <string name="msg_notification_needed">Without notifications, the alarm screen may not appear</string>
+    <string name="btn_open_settings">Open settings</string>
+    <string name="btn_later">Later</string>
+
+    <!-- Ringing -->
+    <string name="notif_channel_alarms">Alarms</string>
+    <string name="notif_ringing_text">Alarm is ringing</string>
+    <string name="notif_timeout_title">Alarm stopped</string>
+    <string name="notif_timeout_text">The mission timed out, so the alarm was turned off</string>
+    <string name="ring_volume_rising">Volume rising · %1$d%%</string>
+    <string name="ring_snooze_left">🔒 Emergency snooze · %1$d left</string>
+    <string name="ring_snooze_none">🔒 No snoozes left</string>
+    <string name="ring_backup_mission">Backup mission</string>
+
+    <!-- Math backup mission -->
+    <string name="math_title">Backup mission</string>
+    <string name="math_progress">%1$d / %2$d</string>
+    <string name="math_problem">%1$d + %2$d = ?</string>
+    <string name="math_hint">Answer</string>
+    <string name="math_wrong">Not quite. Try again</string>
+    <string name="btn_check">Check</string>
+
+    <!-- Stats -->
+    <plurals name="stats_streak_days">
+        <item quantity="one">%d Day 🔥</item>
+        <item quantity="other">%d Days 🔥</item>
+    </plurals>
+    <string name="stats_none">–</string>
+    <string name="stats_percent">%1$d%%</string>
 </resources>
