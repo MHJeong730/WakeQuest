@@ -47,6 +47,29 @@ class AlarmScheduler(context: Context) {
         return true
     }
 
+    /**
+     * 울리던 알람이 끊겼을 때(프로세스 종료·재부팅) 또는 다른 알람이 울리는 중일 때 delayMs 뒤에 다시 울린다.
+     * 스누즈 경로(isSnooze = true)를 쓰므로 다음 회차 계산·한 번짜리 알람 끄기는 다시 하지 않는다.
+     */
+    fun scheduleResume(alarmId: Int, ownerKey: String, delayMs: Long): Boolean {
+        if (!canScheduleExact()) return false
+        setAlarmClock(System.currentTimeMillis() + delayMs, operation(alarmId, ownerKey, isSnooze = true))
+        Log.d(TAG, "Resume alarm $alarmId ($ownerKey) in $delayMs ms")
+        return true
+    }
+
+    /** scheduleResume으로 걸어 둔 예약만 취소한다 (정규 예약은 그대로). */
+    fun cancelResume(alarmId: Int, ownerKey: String) {
+        val pending = PendingIntent.getBroadcast(
+            appContext,
+            alarmId,
+            alarmIntent(alarmId, ownerKey, isSnooze = true),
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        ) ?: return
+        alarmManager.cancel(pending)
+        pending.cancel()
+    }
+
     /** 정규 예약과 대기 중인 스누즈를 모두 취소한다. */
     fun cancel(alarm: Alarm, ownerUidOrNull: String?) {
         val key = ownerKey(ownerUidOrNull)
