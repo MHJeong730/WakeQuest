@@ -53,6 +53,9 @@
         <activity
             android:name=".ui.ScanMissionExecutionActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.ScanRegisterActivity"
+            android:exported="false" />
 
         <receiver
             android:name=".AlarmReceiver"
