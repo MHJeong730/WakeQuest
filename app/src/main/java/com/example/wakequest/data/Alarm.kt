@@ -16,5 +16,6 @@ data class Alarm(
     val syncId: String = java.util.UUID.randomUUID().toString(),
     val ringtoneName: String? = null,
     val ringtoneUrl: String? = null,
-    val ringtoneLocalPath: String? = null
+    val ringtoneLocalPath: String? = null,
+    val scanCode: String? = null
 )

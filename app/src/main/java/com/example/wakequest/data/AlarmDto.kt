@@ -13,6 +13,7 @@ data class AlarmDto(
     @get:PropertyName("isEnabled") @set:PropertyName("isEnabled") var isEnabled: Boolean = true,
     var ringtoneName: String? = null,
     var ringtoneUrl: String? = null,
+    var scanCode: String? = null,
     var updatedAt: Long = System.currentTimeMillis()
 ) {
     fun toAlarm(localId: Int = 0): Alarm {
@@ -31,7 +32,8 @@ data class AlarmDto(
             isEnabled = isEnabled,
             syncId = docId,
             ringtoneName = ringtoneName,
-            ringtoneUrl = ringtoneUrl
+            ringtoneUrl = ringtoneUrl,
+            scanCode = scanCode
         )
     }
 
@@ -48,6 +50,7 @@ data class AlarmDto(
                 isEnabled = alarm.isEnabled,
                 ringtoneName = alarm.ringtoneName,
                 ringtoneUrl = alarm.ringtoneUrl,
+                scanCode = alarm.scanCode,
                 updatedAt = System.currentTimeMillis()
             )
         }
