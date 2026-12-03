@@ -13,6 +13,7 @@ import com.example.wakequest.R
 import com.example.wakequest.ui.FlipMissionExecutionActivity
 import com.example.wakequest.ui.LightMissionExecutionActivity
 import com.example.wakequest.ui.MathMissionActivity
+import com.example.wakequest.ui.ScanMissionExecutionActivity
 import com.example.wakequest.ui.ShakeMissionExecutionActivity
 import com.example.wakequest.ui.WalkMissionExecutionActivity
 
@@ -49,6 +50,11 @@ enum class MissionType(
     MATH(
         "MATH", R.string.mission_math, R.string.mission_math_sub,
         MathMissionActivity::class.java,
+        emptyList()
+    ),
+    SCAN(
+        "SCAN", R.string.mission_scan, R.string.mission_scan_sub,
+        ScanMissionExecutionActivity::class.java,
         emptyList()
     )
 }

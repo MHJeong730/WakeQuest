@@ -29,18 +29,40 @@ class NewAlarmActivity : AppCompatActivity() {
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
     private var selectedMissionId: String = MissionType.SHAKE.id
+    private var selectedScanCode: String? = null
+    private var previousMissionId: String = MissionType.SHAKE.id
     private var selectedRingtoneName: String? = null
     private var selectedRingtoneUrl: String? = null
 
     private var editingAlarmId: Int = -1
     private var loadedAlarm: Alarm? = null   // 수정 모드에서 DB에서 읽은 원본
 
+    private val scanRegisterLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            selectedScanCode = result.data?.getStringExtra("EXTRA_SCAN_CODE")
+            showSelectedMission()
+        } else {
+            selectedMissionId = previousMissionId
+            showSelectedMission()
+        }
+    }
+
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            selectedMissionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: MissionType.SHAKE.id
-            showSelectedMission()
+            val newMissionId = result.data?.getStringExtra("EXTRA_MISSION_ID") ?: MissionType.SHAKE.id
+            if (newMissionId == "SCAN") {
+                previousMissionId = selectedMissionId
+                selectedMissionId = newMissionId
+                scanRegisterLauncher.launch(Intent(this, ScanRegisterActivity::class.java))
+            } else {
+                selectedMissionId = newMissionId
+                selectedScanCode = null
+                showSelectedMission()
+            }
         }
     }
 
@@ -104,6 +126,7 @@ class NewAlarmActivity : AppCompatActivity() {
             isPm = hour24 >= 12,
             repeatDays = selectedDays.toSet(),
             missionType = selectedMissionId,
+            scanCode = if (selectedMissionId == "SCAN") selectedScanCode else null,
             ringtoneName = selectedRingtoneName,
             ringtoneUrl = selectedRingtoneUrl,
             ringtoneLocalPath = if (base == null || ringtoneChanged) null else base.ringtoneLocalPath,
@@ -194,6 +217,7 @@ class NewAlarmActivity : AppCompatActivity() {
             binding.timePicker.hour = alarm.hour
             binding.timePicker.minute = alarm.minute
             selectedMissionId = alarm.missionType
+            selectedScanCode = alarm.scanCode
             selectedRingtoneName = alarm.ringtoneName
             selectedRingtoneUrl = alarm.ringtoneUrl
             if (!alarm.ringtoneName.isNullOrEmpty()) {
