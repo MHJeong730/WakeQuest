@@ -10,6 +10,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -44,6 +49,9 @@
         <activity android:name=".ui.SearchRingtoneActivity" />
         <activity
             android:name=".ui.LightMissionExecutionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ScanMissionExecutionActivity"
             android:exported="false" />
 
         <receiver
