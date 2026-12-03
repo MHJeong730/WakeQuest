@@ -60,7 +60,7 @@ class AlarmAdapter(
 
             // 3. Format Mission Badge (ID → 표시 이름)
             binding.textMissionName.text =
-                MissionCatalog.displayName(binding.root.context, alarm.missionType)
+                MissionCatalog.configLabel(binding.root.context, alarm.missionType, alarm.missionTarget)
 
             // 4. Set Switch listener safely without recursive triggers
             binding.switchAlarm.setOnCheckedChangeListener(null)

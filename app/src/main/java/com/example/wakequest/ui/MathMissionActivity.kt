@@ -2,11 +2,13 @@ package com.example.wakequest.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wakequest.R
 import com.example.wakequest.databinding.ActivityMathMissionBinding
+import com.example.wakequest.mission.MissionHost
 import com.example.wakequest.mission.MissionType
 
 /** 백업 미션: 두 자리 수 덧셈 3문제. 센서 미션을 할 수 없거나 설정한 시간이 지나면 사용한다. */
@@ -58,4 +60,7 @@ class MathMissionActivity : AppCompatActivity() {
             R.string.math_progress, viewModel.solvedCount + 1, MathMissionViewModel.TOTAL
         )
     }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
+        MissionHost.consumeVolumeKey(this, keyCode) || super.onKeyDown(keyCode, event)
 }
