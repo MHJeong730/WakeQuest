@@ -1,10 +1,10 @@
 package com.example.wakequest.ui
 
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.wakequest.R
 import com.example.wakequest.databinding.ActivityRingingBinding
 import com.example.wakequest.mission.MissionCatalog
+import com.example.wakequest.mission.MissionHost
 import com.example.wakequest.mission.MissionType
 import com.example.wakequest.ring.AlarmRingService
 import com.example.wakequest.ring.RingSession
@@ -43,7 +44,7 @@ class RingingActivity : AppCompatActivity() {
         binding = ActivityRingingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 뒤로가기로 알람이 꺼지지 않게 한다. 화면만 내리고 소리는 계속된다 (알림을 누르면 돌아옴).
+        // 뒤로가기로 알람이 꺼지지 않게 한다. 화면만 내리고 소리는 계속된다 (알림이나 앱을 열면 돌아옴).
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 moveTaskToBack(true)
@@ -71,17 +72,31 @@ class RingingActivity : AppCompatActivity() {
         super.onStop()
     }
 
+    /** 울리는 동안 볼륨 키로 소리를 줄이지 못하게 한다. */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
+        MissionHost.consumeVolumeKey(this, keyCode) || super.onKeyDown(keyCode, event)
+
     private fun render(state: RingState) {
-        if (!state.active) {   // 미션 성공·스누즈·타임아웃으로 끝났거나, 끝난 알람의 알림을 눌러 열린 경우
+        if (!state.active) {   // 미션 성공·스누즈로 끝났거나, 끝난 알람의 알림을 눌러 열린 경우
             finish()
             return
         }
         val date = LocalDate.now().format(DATE_FORMAT)
         binding.textAlarmSubtitle.text = if (state.alarmName.isBlank()) date else "${state.alarmName} • $date"
-        binding.textRingingMissionTitle.text = MissionCatalog.displayName(this, state.missionId)
+        binding.textRingingMissionTitle.text =
+            MissionCatalog.configLabel(this, state.missionId, state.missionTarget)
 
-        binding.textVolumeStatus.isVisible = state.gradualVolume && state.volumePercent < 100
-        binding.textVolumeStatus.text = getString(R.string.ring_volume_rising, state.volumePercent)
+        when {
+            state.timedOut -> {
+                binding.textVolumeStatus.isVisible = true
+                binding.textVolumeStatus.text = getString(R.string.ring_timed_out)
+            }
+            state.gradualVolume && state.volumePercent < 100 -> {
+                binding.textVolumeStatus.isVisible = true
+                binding.textVolumeStatus.text = getString(R.string.ring_volume_rising, state.volumePercent)
+            }
+            else -> binding.textVolumeStatus.isVisible = false
+        }
 
         binding.btnEmergencySnooze.isVisible = state.snoozeLimit > 0
         binding.btnEmergencySnooze.isEnabled = state.snoozesLeft > 0
@@ -94,15 +109,17 @@ class RingingActivity : AppCompatActivity() {
         binding.btnBackupMission.isVisible = state.backupAvailable
     }
 
-    /** 알람의 미션 ID로 화면을 고른다. 센서·권한이 없으면 백업 미션으로 대체한다. 소리는 계속 난다. */
+    /** 알람의 미션과 설정값으로 미션 화면을 연다. 센서·권한이 없으면 백업 미션으로 대체한다. 소리는 계속 난다. */
     private fun startMission(useBackup: Boolean) {
-        val type = MissionCatalog.from(RingSession.state.value.missionId)
-        val target = if (useBackup || !MissionCatalog.canRunNow(this, type)) {
-            MissionType.MATH.activityClass
-        } else {
-            type.activityClass
+        val state = RingSession.state.value
+        if (!state.active) {
+            finish()
+            return
         }
-        startActivity(Intent(this, target))
+        val type = MissionCatalog.from(state.missionId)
+        val runType = if (useBackup || !MissionCatalog.canRunNow(this, type)) MissionType.MATH else type
+        RingSession.markMissionStarted()
+        startActivity(MissionHost.intentFor(this, runType, state.missionTarget, state.missionLevel))
         finish()
     }
 
