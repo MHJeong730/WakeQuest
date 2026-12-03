@@ -63,6 +63,7 @@ class RingingActivity : AppCompatActivity() {
                 missionName.contains("Walk", ignoreCase = true) -> Intent(this, WalkMissionExecutionActivity::class.java)
                 missionName.contains("Light", ignoreCase = true) -> Intent(this, LightMissionExecutionActivity::class.java)
                 missionName.contains("Flip", ignoreCase = true) -> Intent(this, FlipMissionExecutionActivity::class.java)
+                missionName.contains("Scan", ignoreCase = true) -> Intent(this, ScanMissionExecutionActivity::class.java)
                 else -> Intent(this, ShakeMissionExecutionActivity::class.java)
             }
             startActivity(intent)
@@ -96,6 +97,7 @@ class RingingActivity : AppCompatActivity() {
                         "WALK" -> "Walk steps"
                         "LIGHT" -> "Catch the light"
                         "FLIP" -> "Flip face-down"
+                        "SCAN" -> "Scan a code"
                         else -> alarm.missionType
                     }
 
