@@ -1,16 +1,19 @@
 package com.example.wakequest.ui
 
 import android.content.Context
-import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.KeyEvent
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.example.wakequest.R
 import com.example.wakequest.databinding.ActivityLightMissionExecutionBinding
 import com.example.wakequest.mission.LightDetector
+import com.example.wakequest.mission.MissionHost
+import com.example.wakequest.mission.MissionType
 
 class LightMissionExecutionActivity : AppCompatActivity() {
 
@@ -18,7 +21,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
     private var lightSensor: Sensor? = null
     private lateinit var lightDetector: LightDetector
 
-    private val targetLux = 100.0f
+    private var targetLux = MissionType.LIGHT.defaultTarget.toFloat()
     private val requiredDurationMs = 1500L // 1.5 seconds
 
     private var currentLux = 0.0f
@@ -53,6 +56,9 @@ class LightMissionExecutionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLightMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        targetLux = MissionHost.target(this, MissionType.LIGHT).toFloat()
+        binding.textLuxTarget.text = getString(R.string.light_target, targetLux.toInt())
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         lightSensor = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
@@ -98,11 +104,9 @@ class LightMissionExecutionActivity : AppCompatActivity() {
             sensorManager.unregisterListener(lightDetector)
         }
 
-        // Delay and navigate to success screen
+        // Delay and navigate to success screen (테스트 모드면 안내 후 닫힘)
         handler.postDelayed({
-            val intent = Intent(this, SuccessActivity::class.java)
-            startActivity(intent)
-            finish()
+            MissionHost.complete(this, MissionType.LIGHT)
         }, 1500)
     }
 
@@ -122,4 +126,7 @@ class LightMissionExecutionActivity : AppCompatActivity() {
             sensorManager.unregisterListener(lightDetector)
         }
     }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
+        MissionHost.consumeVolumeKey(this, keyCode) || super.onKeyDown(keyCode, event)
 }

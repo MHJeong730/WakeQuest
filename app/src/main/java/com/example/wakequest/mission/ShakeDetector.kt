@@ -6,15 +6,14 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import kotlin.math.sqrt
 
-class ShakeDetector(private val onShake: () -> Unit) : SensorEventListener {
+/** 가속도(중력 배수)가 임계값을 넘으면 한 번 흔든 것으로 센다. 임계값이 낮을수록 민감하다. */
+class ShakeDetector(
+    private val shakeThresholdGravity: Float = THRESHOLD_MEDIUM,
+    private val onShake: () -> Unit
+) : SensorEventListener {
 
-    // Gravity threshold for shake detection. 
-    // Reduced from 2.7f to 1.8f for a more natural physical phone shake experience.
-    // 1.0f is rest (gravity). 1.8f means a moderate, deliberate shake.
-    private var shakeThresholdGravity = 1.8f
-    // Minimum time between recognized shakes (in milliseconds). 
-    // Reduced to 300ms to allow a faster shaking rhythm.
-    private var shakeSlopTimeMs = 300
+    // Minimum time between recognized shakes (in milliseconds).
+    private val shakeSlopTimeMs = 300
     private var lastShakeTime: Long = 0
 
     override fun onSensorChanged(event: SensorEvent?) {
@@ -27,12 +26,7 @@ class ShakeDetector(private val onShake: () -> Unit) : SensorEventListener {
 
             if (gForce > shakeThresholdGravity) {
                 val now = System.currentTimeMillis()
-
-                // Ignore shake events that happen too close to each other
-                if (lastShakeTime + shakeSlopTimeMs > now) {
-                    return
-                }
-
+                if (lastShakeTime + shakeSlopTimeMs > now) return
                 lastShakeTime = now
                 onShake()
             }
@@ -41,5 +35,17 @@ class ShakeDetector(private val onShake: () -> Unit) : SensorEventListener {
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
         // Not needed for this mission
+    }
+
+    companion object {
+        const val THRESHOLD_LOW_SENSITIVITY = 2.3f   // 세게 흔들어야 셈
+        const val THRESHOLD_MEDIUM = 1.8f            // 기존 값
+        const val THRESHOLD_HIGH_SENSITIVITY = 1.4f  // 가볍게 흔들어도 셈
+
+        fun thresholdFor(level: Int): Float = when (level) {
+            0 -> THRESHOLD_LOW_SENSITIVITY
+            2 -> THRESHOLD_HIGH_SENSITIVITY
+            else -> THRESHOLD_MEDIUM
+        }
     }
 }

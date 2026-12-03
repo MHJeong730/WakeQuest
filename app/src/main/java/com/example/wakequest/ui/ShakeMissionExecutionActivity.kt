@@ -1,63 +1,64 @@
 package com.example.wakequest.ui
 
 import android.content.Context
-import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.appcompat.app.AppCompatActivity
+import com.example.wakequest.R
 import com.example.wakequest.databinding.ActivityShakeMissionExecutionBinding
+import com.example.wakequest.mission.MissionHost
+import com.example.wakequest.mission.MissionType
 import com.example.wakequest.mission.ShakeDetector
 
 class ShakeMissionExecutionActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityShakeMissionExecutionBinding
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
     private lateinit var shakeDetector: ShakeDetector
 
-    private val targetShakes = 10
+    private var targetShakes = MissionType.SHAKE.defaultTarget
     private var currentShakes = 0
-
-    private lateinit var binding: ActivityShakeMissionExecutionBinding
+    private var completed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityShakeMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Initialize progress
+        targetShakes = MissionHost.target(this, MissionType.SHAKE)
+        currentShakes = savedInstanceState?.getInt(KEY_COUNT) ?: 0
+        binding.textInstruction.text = getString(R.string.shake_instruction, targetShakes)
         updateUI()
 
-        // Setup Sensors
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-
-        shakeDetector = ShakeDetector {
+        shakeDetector = ShakeDetector(ShakeDetector.thresholdFor(MissionHost.level(this))) {
             onShakeDetected()
         }
     }
 
     private fun onShakeDetected() {
-        if (currentShakes < targetShakes) {
-            currentShakes++
-            updateUI()
-
-            if (currentShakes >= targetShakes) {
-                onMissionComplete()
-            }
+        if (completed) return
+        currentShakes++
+        updateUI()
+        if (currentShakes >= targetShakes) {
+            completed = true
+            MissionHost.complete(this, MissionType.SHAKE)
         }
     }
 
     private fun updateUI() {
-        binding.textShakeCount.text = "$currentShakes / $targetShakes"
-        binding.progressShake.progress = (currentShakes.toFloat() / targetShakes * 100).toInt()
+        val shown = currentShakes.coerceAtMost(targetShakes)
+        binding.textShakeCount.text = getString(R.string.progress_fraction, shown, targetShakes)
+        binding.progressShake.progress = shown * 100 / targetShakes
     }
 
-    private fun onMissionComplete() {
-        // Mission accomplished! Proceed to success screen
-        val intent = Intent(this, SuccessActivity::class.java)
-        startActivity(intent)
-        finish() // Close this activity
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_COUNT, currentShakes)
     }
 
     override fun onResume() {
@@ -70,5 +71,12 @@ class ShakeMissionExecutionActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         sensorManager.unregisterListener(shakeDetector)
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean =
+        MissionHost.consumeVolumeKey(this, keyCode) || super.onKeyDown(keyCode, event)
+
+    companion object {
+        private const val KEY_COUNT = "shake_count"
     }
 }

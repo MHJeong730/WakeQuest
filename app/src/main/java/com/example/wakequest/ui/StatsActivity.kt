@@ -6,15 +6,20 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.example.wakequest.MainActivity
 import com.example.wakequest.R
+import com.example.wakequest.data.MissionCount
 import com.example.wakequest.data.StatsRepository
 import com.example.wakequest.data.StatsSnapshot
 import com.example.wakequest.databinding.ActivityStatsBinding
+import com.example.wakequest.databinding.ItemStatsMissionRowBinding
 import com.example.wakequest.mission.MissionCatalog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,6 +29,7 @@ import java.io.FileOutputStream
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.util.Locale
 
 class StatsActivity : AppCompatActivity() {
@@ -82,8 +88,13 @@ class StatsActivity : AppCompatActivity() {
         binding.textAvgTime.text = stats.averageWakeMinuteOfDay
             ?.let { LocalTime.of(it / 60, it % 60).format(AVG_TIME_FORMAT) }
             ?: getString(R.string.stats_none)
+        binding.textAvgMissionTime.text = stats.averageMissionSeconds
+            ?.let { formatSeconds(it) }
+            ?: getString(R.string.stats_none)
         binding.textSnoozeRate.text = getString(R.string.stats_percent, stats.snoozeRatePercent)
         renderWeek(stats.activeDaysThisWeek)
+        renderMissionTimeChart(stats)
+        renderMissionsByType(stats.missionsByType)
     }
 
     private fun renderWeek(activeDays: Set<DayOfWeek>) {
@@ -106,17 +117,46 @@ class StatsActivity : AppCompatActivity() {
         }
     }
 
-    private fun shareStatsImage() {
-        val view = binding.scrollViewStats
-        val bitmap = Bitmap.createBitmap(view.width, view.getChildAt(0).height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        val bg = view.background
-        if (bg != null) {
-            bg.draw(canvas)
-        } else {
-            canvas.drawColor(getColor(R.color.background_light))
+    private fun renderMissionTimeChart(stats: StatsSnapshot) {
+        val days = stats.dailyMissionSeconds
+        binding.chartMissionTime.setData(
+            values = days.map { it.seconds },
+            labels = days.map { it.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH) },
+            formatValue = { formatSeconds(it) }
+        )
+    }
+
+    private fun renderMissionsByType(counts: List<MissionCount>) {
+        val container = binding.layoutMissionsByType
+        container.removeAllViews()
+        binding.textMissionsEmpty.isVisible = counts.isEmpty()
+        val max = counts.maxOfOrNull { it.count } ?: return
+        counts.forEach { item ->
+            val row = ItemStatsMissionRowBinding.inflate(layoutInflater, container, true)
+            row.textMissionName.text = MissionCatalog.displayName(this, item.missionId)
+            row.textMissionCount.text = item.count.toString()
+            row.progressMission.max = max
+            row.progressMission.progress = item.count
         }
-        view.draw(canvas)
+    }
+
+    private fun formatSeconds(seconds: Int): String =
+        String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60)
+
+    /** 스크롤 위치·화면 높이와 상관없이 스탯 내용 전체를 한 장으로 그린다. */
+    private fun shareStatsImage() {
+        val content = binding.statsContentLayout
+        if (content.width == 0 || content.height == 0) return
+        val margin = binding.scrollViewStats.paddingTop   // 화면과 같은 여백(16dp)
+        val bitmap = Bitmap.createBitmap(
+            content.width + margin * 2,
+            content.height + margin * 2,
+            Bitmap.Config.ARGB_8888
+        )
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(getColor(R.color.background_light))
+        canvas.translate(margin.toFloat(), margin.toFloat())
+        content.draw(canvas)
 
         try {
             val cachePath = File(cacheDir, "images")
@@ -135,8 +175,10 @@ class StatsActivity : AppCompatActivity() {
             }
             startActivity(Intent.createChooser(shareIntent, "Share your WakeQuest Stats"))
         } catch (e: Exception) {
-            android.util.Log.e("StatsActivity", "Failed to share stats image: ${e.message}", e)
-            android.widget.Toast.makeText(this, "Failed to share stats", android.widget.Toast.LENGTH_SHORT).show()
+            Log.e("StatsActivity", "Failed to share stats image: ${e.message}", e)
+            Toast.makeText(this, "Failed to share stats", Toast.LENGTH_SHORT).show()
+        } finally {
+            bitmap.recycle()
         }
     }
 
