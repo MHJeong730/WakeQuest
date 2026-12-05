@@ -40,6 +40,10 @@ class SettingsActivity : AppCompatActivity() {
         binding.rowEmergencySnooze.setOnClickListener { showSnoozeDialog() }
         binding.rowMissionTimeout.setOnClickListener { showTimeoutDialog() }
         binding.rowBackupMission.setOnClickListener { showBackupDialog() }
+        binding.rowPermissions.setOnClickListener {
+            startActivity(Intent(this, PermissionSetupActivity::class.java))
+        }
+
         binding.rowAccount.setOnClickListener { onAccountRowClicked() }
         setupBottomNavigation()
 

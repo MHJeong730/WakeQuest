@@ -169,6 +169,16 @@
                     android:text="Morning bird >" />
             </LinearLayout>
 
+            <!-- Vibration (알람별) -->
+            <LinearLayout style="@style/SettingRow">
+                <TextView style="@style/SettingTitle" android:text="@string/label_vibration" />
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchVibrate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true" />
+            </LinearLayout>
+
             <!-- Mission Selection (CRUCIAL) -->
             <LinearLayout
                 android:id="@+id/badgeMission"
