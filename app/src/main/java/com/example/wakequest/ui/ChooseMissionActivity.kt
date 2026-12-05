@@ -54,6 +54,14 @@ class ChooseMissionActivity : AppCompatActivity() {
         bindMission(binding.itemWalkMission, MissionType.WALK)
         bindMission(binding.itemLightMission, MissionType.LIGHT)
         bindMission(binding.itemFlipMission, MissionType.FLIP)
+
+        binding.itemScanMission.setOnClickListener {
+            val resultIntent = Intent()
+                .putExtra(EXTRA_MISSION_ID, MissionType.SCAN.id)
+                .putExtra(EXTRA_MISSION_NAME, MissionCatalog.displayName(this, MissionType.SCAN.id))
+            setResult(Activity.RESULT_OK, resultIntent)
+            finish()
+        }
     }
 
     /** 센서가 없는 미션은 흐리게 표시하고 선택하지 못하게 한다. */
@@ -66,10 +74,6 @@ class ChooseMissionActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(this, R.string.mission_unavailable, Toast.LENGTH_SHORT).show()
             }
-        }
-
-        binding.itemScanMission.setOnClickListener {
-            returnSelectedMission("SCAN", "Scan a code")
         }
     }
 
