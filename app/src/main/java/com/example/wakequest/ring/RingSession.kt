@@ -19,7 +19,8 @@ data class RingState(
     val snoozeLimit: Int = 0,
     val gradualVolume: Boolean = false,
     val volumePercent: Int = 100,
-    val backupAvailable: Boolean = false
+    val backupAvailable: Boolean = false,
+    val scanCode: String? = null
 ) {
     val snoozesLeft: Int get() = (snoozeLimit - snoozesUsed).coerceAtLeast(0)
 }

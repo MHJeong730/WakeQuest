@@ -129,7 +129,8 @@ class AlarmRingService : Service() {
                 snoozeLimit = settings.getSnoozeConfig().first,
                 gradualVolume = gradual,
                 volumePercent = if (gradual) (RAMP_START_VOLUME * 100).roundToInt() else 100,
-                backupAvailable = false
+                backupAvailable = false,
+                scanCode = request.scanCode
             )
         )
 
@@ -334,7 +335,8 @@ class AlarmRingService : Service() {
         val alarmName: String,
         val missionId: String,
         val ringtoneUrl: String?,
-        val ringtoneLocalPath: String?
+        val ringtoneLocalPath: String?,
+        val scanCode: String?
     ) {
         companion object {
             fun from(intent: Intent): RingRequest? {
@@ -348,7 +350,8 @@ class AlarmRingService : Service() {
                     alarmName = intent.getStringExtra(EXTRA_ALARM_NAME).orEmpty(),
                     missionId = intent.getStringExtra(EXTRA_MISSION_ID) ?: "SHAKE",
                     ringtoneUrl = intent.getStringExtra(EXTRA_RINGTONE_URL),
-                    ringtoneLocalPath = intent.getStringExtra(EXTRA_RINGTONE_PATH)
+                    ringtoneLocalPath = intent.getStringExtra(EXTRA_RINGTONE_PATH),
+                    scanCode = intent.getStringExtra(EXTRA_SCAN_CODE)
                 )
             }
         }
@@ -367,6 +370,7 @@ class AlarmRingService : Service() {
         const val EXTRA_MISSION_ID = "EXTRA_MISSION_ID"
         const val EXTRA_RINGTONE_URL = "EXTRA_RINGTONE_URL"
         const val EXTRA_RINGTONE_PATH = "EXTRA_RINGTONE_PATH"
+        const val EXTRA_SCAN_CODE = "EXTRA_SCAN_CODE"
         const val EXTRA_MISSION_OVERRIDE = "EXTRA_MISSION_OVERRIDE"
 
         private const val CHANNEL_ID = "wakequest_alarm"
@@ -389,6 +393,7 @@ class AlarmRingService : Service() {
                 .putExtra(EXTRA_MISSION_ID, alarm.missionType)
                 .putExtra(EXTRA_RINGTONE_URL, alarm.ringtoneUrl)
                 .putExtra(EXTRA_RINGTONE_PATH, alarm.ringtoneLocalPath)
+                .putExtra(EXTRA_SCAN_CODE, alarm.scanCode)
             ContextCompat.startForegroundService(context, intent)
         }
 
