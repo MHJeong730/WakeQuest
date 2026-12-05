@@ -1,5 +1,6 @@
 package com.example.wakequest.data
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
@@ -11,5 +12,8 @@ data class WakeRecord(
     val alarmSyncId: String = "",
     val missionType: String = "Shake",
     val isSuccess: Boolean = true,
-    val snoozeCount: Int = 0
+    val snoozeCount: Int = 0,
+    // ---- DB v4 ----
+    /** 미션 시작(없으면 울림 시작)부터 성공까지 걸린 시간 */
+    @ColumnInfo(defaultValue = "0") val missionDurationMs: Long = 0L
 )

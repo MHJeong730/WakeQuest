@@ -35,7 +35,8 @@ class StatsRepository(context: Context) {
         isSuccess: Boolean,
         snoozeCount: Int,
         alarmSyncId: String,
-        ownerKey: String? = null
+        ownerKey: String? = null,
+        missionDurationMs: Long = 0L
     ) {
         val ownerUid = if (ownerKey != null) AlarmScheduler.ownerUid(ownerKey) else auth.currentUser?.uid
         val record = WakeRecord(
@@ -43,10 +44,11 @@ class StatsRepository(context: Context) {
             alarmSyncId = alarmSyncId,
             missionType = missionType,
             isSuccess = isSuccess,
-            snoozeCount = snoozeCount
+            snoozeCount = snoozeCount,
+            missionDurationMs = missionDurationMs
         )
         recordDao(ownerUid).addRecord(record)
-        Log.d(TAG, "Recorded wake-up: $missionType success=$isSuccess snooze=$snoozeCount")
+        Log.d(TAG, "Recorded wake-up: $missionType success=$isSuccess snooze=$snoozeCount time=${missionDurationMs}ms")
 
         if (ownerUid == null || ownerUid != auth.currentUser?.uid) return
         try {
@@ -64,6 +66,9 @@ class StatsRepository(context: Context) {
         if (uid != null && fetchedOwners.add(uid)) downloadRecords(uid)
         return StatsCalculator.calculate(recordDao(uid).getAllRecords(), ZonedDateTime.now())
     }
+
+    /** 동기화 없이 로컬 기록만 읽는다 (성공 화면용). */
+    suspend fun getLocalRecords(ownerUid: String?): List<WakeRecord> = recordDao(ownerUid).getAllRecords()
 
     private suspend fun downloadRecords(uid: String) {
         try {
@@ -86,7 +91,8 @@ class StatsRepository(context: Context) {
         "alarmSyncId" to record.alarmSyncId,
         "missionType" to record.missionType,
         "isSuccess" to record.isSuccess,
-        "snoozeCount" to record.snoozeCount
+        "snoozeCount" to record.snoozeCount,
+        "missionDurationMs" to record.missionDurationMs
     )
 
     /** v3가 올린 문서는 isSuccess가 "success" 필드로 저장되어 있어 둘 다 읽는다. */
@@ -97,7 +103,8 @@ class StatsRepository(context: Context) {
             alarmSyncId = doc.getString("alarmSyncId").orEmpty(),
             missionType = doc.getString("missionType") ?: "SHAKE",
             isSuccess = doc.getBoolean("isSuccess") ?: doc.getBoolean("success") ?: true,
-            snoozeCount = doc.getLong("snoozeCount")?.toInt() ?: 0
+            snoozeCount = doc.getLong("snoozeCount")?.toInt() ?: 0,
+            missionDurationMs = doc.getLong("missionDurationMs") ?: 0L
         )
     }
 

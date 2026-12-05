@@ -34,7 +34,7 @@ class SyncRepository(private val context: Context) {
         if (uid != null) {
             // 화면이 빠르게 여러 번 resume되어 동기화가 겹치면 같은 알람이 두 번 삽입될 수 있으므로 한 번에 하나만 실행한다.
             syncMutex.withLock {
-                mergeGuestAlarmsIfAny(uid)
+                // 게스트 알람은 계정으로 옮기지 않는다 → 로그아웃하면 로그인 전 데이터가 그대로 남아 있다.
                 syncFromCloud(uid)
                 removeLocalDuplicates(uid)
             }
@@ -162,27 +162,6 @@ class SyncRepository(private val context: Context) {
                     Log.d(TAG, "Removed duplicate alarm row ${duplicate.alarmId}")
                 }
             }
-    }
-
-    /** 게스트로 만든 알람을 첫 로그인 계정으로 옮긴다. 게스트 예약은 먼저 취소한다. */
-    private suspend fun mergeGuestAlarmsIfAny(uid: String) {
-        try {
-            val guestDao = alarmDao(null)
-            val guestAlarms = guestDao.getAllAlarm()
-            if (guestAlarms.isEmpty()) return
-            val userDao = alarmDao(uid)
-            val scheduler = AlarmScheduler(context)
-            guestAlarms.forEach { guest ->
-                scheduler.cancel(guest, null)
-                if (userDao.getAlarmBySyncId(guest.syncId) == null) {
-                    val newId = userDao.addAlarm(guest.copy(alarmId = 0))
-                    uploadAlarm(guest.copy(alarmId = newId.toInt()))
-                }
-                guestDao.deleteAlarm(guest)
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Guest alarm merge failed: ${e.message}", e)
-        }
     }
 
     companion object {

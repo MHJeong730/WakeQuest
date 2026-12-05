@@ -14,6 +14,9 @@ data class AlarmDto(
     var ringtoneName: String? = null,
     var ringtoneUrl: String? = null,
     var scanCode: String? = null,
+    var vibrate: Boolean = true,
+    var missionTarget: Int = 0,
+    var missionLevel: Int = 1,
     var updatedAt: Long = System.currentTimeMillis()
 ) {
     fun toAlarm(localId: Int = 0): Alarm {
@@ -33,7 +36,10 @@ data class AlarmDto(
             syncId = docId,
             ringtoneName = ringtoneName,
             ringtoneUrl = ringtoneUrl,
-            scanCode = scanCode
+            scanCode = scanCode,
+            vibrate = vibrate,
+            missionTarget = missionTarget,
+            missionLevel = missionLevel
         )
     }
 
@@ -51,6 +57,9 @@ data class AlarmDto(
                 ringtoneName = alarm.ringtoneName,
                 ringtoneUrl = alarm.ringtoneUrl,
                 scanCode = alarm.scanCode,
+                vibrate = alarm.vibrate,
+                missionTarget = alarm.missionTarget,
+                missionLevel = alarm.missionLevel,
                 updatedAt = System.currentTimeMillis()
             )
         }

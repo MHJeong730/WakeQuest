@@ -122,6 +122,17 @@
                 android:textSize="14sp"
                 android:fontFamily="sans-serif-medium" />
 
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_color" />
+
+            <LinearLayout
+                android:id="@+id/rowPermissions"
+                style="@style/SettingRow"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView style="@style/SettingTitle" android:text="@string/settings_permissions" />
+                <TextView style="@style/SettingValue" android:text=">" />
+            </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/rowAccount"
                 style="@style/SettingRow"

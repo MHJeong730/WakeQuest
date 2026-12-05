@@ -1,19 +1,13 @@
 package com.example.wakequest
 
-import android.Manifest
-import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.wakequest.data.Alarm
@@ -21,8 +15,11 @@ import com.example.wakequest.data.RingtoneCache
 import com.example.wakequest.data.SettingsRepository
 import com.example.wakequest.data.SyncRepository
 import com.example.wakequest.databinding.ActivityMainBinding
+import com.example.wakequest.ring.RingSession
 import com.example.wakequest.ui.AlarmAdapter
 import com.example.wakequest.ui.NewAlarmActivity
+import com.example.wakequest.ui.PermissionSetupActivity
+import com.example.wakequest.ui.RingingActivity
 import com.example.wakequest.ui.SettingsActivity
 import com.example.wakequest.ui.StatsActivity
 import com.example.wakequest.ui.ThemeHelper
@@ -37,14 +34,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var alarmAdapter: AlarmAdapter
     private lateinit var syncRepository: SyncRepository
     private var exactAlarmDialogShown = false
-
-    private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (!granted) {
-                Toast.makeText(this, R.string.msg_notification_needed, Toast.LENGTH_LONG).show()
-            }
-            checkFullScreenIntentPermission()
-        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // 저장된 테마 적용 (이미 같은 모드면 아무 일도 하지 않음)
@@ -79,11 +68,21 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (savedInstanceState == null) requestAlarmPermissionsIfNeeded()
+        if (savedInstanceState == null && PermissionSetupActivity.shouldShow(this)) {
+            exactAlarmDialogShown = true   // 권한 화면에서 함께 안내하므로 대화상자는 띄우지 않는다
+            PermissionSetupActivity.open(this)
+        }
     }
 
     override fun onResume() {
         super.onResume()
+        // 알람이 울리는 중에 앱을 열면 울림 화면으로 돌려보낸다 (미션을 하거나 스누즈해야 끌 수 있음).
+        if (RingSession.state.value.active) {
+            startActivity(
+                Intent(this, RingingActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            )
+        }
         loadAlarmsFromDatabase()
     }
 
@@ -140,33 +139,6 @@ class MainActivity : AppCompatActivity() {
             withContext(Dispatchers.IO) { syncRepository.deleteAlarm(alarm) }
             loadAlarmsFromDatabase()
         }
-    }
-
-    // ---------- 권한 안내 ----------
-
-    private fun requestAlarmPermissionsIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        } else {
-            checkFullScreenIntentPermission()
-        }
-    }
-
-    /** Android 14+: 풀스크린 알림 권한이 꺼져 있으면 설정으로 안내한다. */
-    private fun checkFullScreenIntentPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
-        val notificationManager = getSystemService(NotificationManager::class.java)
-        if (notificationManager.canUseFullScreenIntent()) return
-        AlertDialog.Builder(this)
-            .setMessage(R.string.msg_fullscreen_needed)
-            .setPositiveButton(R.string.btn_open_settings) { _, _ ->
-                openSettings(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
-            }
-            .setNegativeButton(R.string.btn_later, null)
-            .show()
     }
 
     /** Android 12+: 정확한 알람 권한이 없어 예약에 실패했을 때 한 번 안내한다. */
