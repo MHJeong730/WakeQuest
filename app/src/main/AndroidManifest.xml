@@ -50,8 +50,6 @@
             android:launchMode="singleTop" />
         <activity android:name=".ui.MissionSettingsActivity" />
         <activity android:name=".ui.ShakeMissionExecutionActivity" />
-        <activity android:name=".ui.PermissionSetupActivity" android:exported="false" />
-        <activity android:name=".ui.MissionSettingsActivity" android:exported="false" />
         <activity android:name=".ui.WalkMissionExecutionActivity" />
         <activity android:name=".ui.FlipMissionExecutionActivity" />
         <activity android:name=".ui.MathMissionActivity" />
