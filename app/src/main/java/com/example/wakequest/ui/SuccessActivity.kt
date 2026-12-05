@@ -34,6 +34,7 @@ class SuccessActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivitySuccessBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

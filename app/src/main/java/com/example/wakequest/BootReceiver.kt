@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.example.wakequest.ring.AlarmRingService
+import com.example.wakequest.ring.RingSession
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +26,15 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val uid = FirebaseAuth.getInstance().currentUser?.uid
-                AlarmScheduler(appContext).rescheduleAll(uid)
+                val scheduler = AlarmScheduler(appContext)
+                scheduler.rescheduleAll(uid)
+                // 알람이 울리는 도중에 꺼졌다 켜졌다면 끄지 않은 것이므로 다시 울린다.
+                if (action == Intent.ACTION_BOOT_COMPLETED) {
+                    RingSession.savedActive(appContext)?.let { (ownerKey, alarmId) ->
+                        scheduler.scheduleResume(alarmId, ownerKey, AlarmRingService.RESUME_DELAY_MS)
+                        RingSession.clearActive(appContext)
+                    }
+                }
                 Log.d(TAG, "Rescheduled alarms after $action")
             } catch (e: Exception) {
                 Log.w(TAG, "Reschedule failed: ${e.message}", e)

@@ -47,6 +47,7 @@ class ScanMissionExecutionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        turnOnScreenAndShowOnLock()
         binding = ActivityScanMissionExecutionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
