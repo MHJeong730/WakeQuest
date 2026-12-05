@@ -41,7 +41,7 @@ After every change, build the project and fix any errors before calling a task d
 | Walk steps | N real steps | Step counter | `ACTIVITY_RECOGNITION` |
 | Go to a place | Inside the target radius (e.g., 50 m) | GPS | `ACCESS_FINE_LOCATION` |
 | Scan a code | The registered QR/barcode is scanned | Camera | `CAMERA` |
-| Flip face-down | Phone is turned face-down | Gyroscope + proximity | None |
+| Flip face-down | Phone is turned face-down | Accelerometer | None |
 | Turn on the light | Room light is switched on | Light sensor | None |
 | Roll ball into hole | Ball enters the hole | Accelerometer | None |
 | Trace a drawing (backup) | Drawing is traced correctly | Touchscreen | None |

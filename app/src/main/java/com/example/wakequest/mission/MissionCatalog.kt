@@ -58,7 +58,7 @@ enum class MissionType(
     FLIP(
         "FLIP", R.string.mission_flip, R.string.mission_flip_sub,
         FlipMissionExecutionActivity::class.java,
-        listOf(Sensor.TYPE_ACCELEROMETER, Sensor.TYPE_PROXIMITY),
+        listOf(Sensor.TYPE_ACCELEROMETER),
         defaultTarget = 3, targetOptions = listOf(1, 3, 5, 10),
         targetFormatRes = R.string.target_flip_seconds
     ),

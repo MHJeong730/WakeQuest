@@ -20,7 +20,6 @@ class FlipMissionExecutionActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFlipMissionExecutionBinding
     private lateinit var sensorManager: SensorManager
     private var accelerometer: Sensor? = null
-    private var proximity: Sensor? = null
     private lateinit var flipDetector: FlipDetector
 
     private var holdSeconds = MissionType.FLIP.defaultTarget
@@ -54,7 +53,6 @@ class FlipMissionExecutionActivity : AppCompatActivity() {
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        proximity = sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY)
         flipDetector = FlipDetector { flipped -> onFlipStateChanged(flipped) }
     }
 
@@ -79,7 +77,6 @@ class FlipMissionExecutionActivity : AppCompatActivity() {
         super.onResume()
         flipDetector.reset()
         accelerometer?.let { sensorManager.registerListener(flipDetector, it, SensorManager.SENSOR_DELAY_UI) }
-        proximity?.let { sensorManager.registerListener(flipDetector, it, SensorManager.SENSOR_DELAY_UI) }
     }
 
     override fun onPause() {

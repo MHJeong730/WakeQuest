@@ -99,7 +99,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Gyroscope + Proximity sensors active.\nBoth conditions must be met."
+            android:text="Accelerometer sensor active."
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:gravity="center"
