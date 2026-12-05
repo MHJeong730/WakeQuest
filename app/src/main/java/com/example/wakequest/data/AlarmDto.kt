@@ -13,6 +13,7 @@ data class AlarmDto(
     @get:PropertyName("isEnabled") @set:PropertyName("isEnabled") var isEnabled: Boolean = true,
     var ringtoneName: String? = null,
     var ringtoneUrl: String? = null,
+    var scanCode: String? = null,
     var vibrate: Boolean = true,
     var missionTarget: Int = 0,
     var missionLevel: Int = 1,
@@ -35,6 +36,7 @@ data class AlarmDto(
             syncId = docId,
             ringtoneName = ringtoneName,
             ringtoneUrl = ringtoneUrl,
+            scanCode = scanCode,
             vibrate = vibrate,
             missionTarget = missionTarget,
             missionLevel = missionLevel
@@ -54,6 +56,7 @@ data class AlarmDto(
                 isEnabled = alarm.isEnabled,
                 ringtoneName = alarm.ringtoneName,
                 ringtoneUrl = alarm.ringtoneUrl,
+                scanCode = alarm.scanCode,
                 vibrate = alarm.vibrate,
                 missionTarget = alarm.missionTarget,
                 missionLevel = alarm.missionLevel,

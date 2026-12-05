@@ -30,6 +30,8 @@ class NewAlarmActivity : AppCompatActivity() {
     private lateinit var binding: ActivityNewAlarmBinding
     private val selectedDays = mutableSetOf<Day>()
     private var selectedMissionId: String = MissionType.SHAKE.id
+    private var previousMissionId: String = MissionType.SHAKE.id
+    private var selectedScanCode: String? = null
     private var selectedMissionTarget: Int = 0      // 0 = 미션 기본값
     private var selectedMissionLevel: Int = 1
     private var selectedRingtoneName: String? = null
@@ -38,15 +40,35 @@ class NewAlarmActivity : AppCompatActivity() {
     private var editingAlarmId: Int = -1
     private var loadedAlarm: Alarm? = null   // 수정 모드에서 DB에서 읽은 원본
 
+    private val scanRegisterLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            selectedScanCode = result.data?.getStringExtra("EXTRA_SCAN_CODE")
+            showSelectedMission()
+        } else {
+            selectedMissionId = previousMissionId
+            showSelectedMission()
+        }
+    }
+
     private val chooseMissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             val data = result.data ?: return@registerForActivityResult
-            selectedMissionId = data.getStringExtra(ChooseMissionActivity.EXTRA_MISSION_ID) ?: MissionType.SHAKE.id
-            selectedMissionTarget = data.getIntExtra(MissionHost.EXTRA_TARGET, 0)
-            selectedMissionLevel = data.getIntExtra(MissionHost.EXTRA_LEVEL, 1)
-            showSelectedMission()
+            val newMissionId = data.getStringExtra(ChooseMissionActivity.EXTRA_MISSION_ID) ?: MissionType.SHAKE.id
+            if (newMissionId == MissionType.SCAN.id) {
+                previousMissionId = selectedMissionId
+                selectedMissionId = newMissionId
+                scanRegisterLauncher.launch(Intent(this, ScanRegisterActivity::class.java))
+            } else {
+                selectedMissionId = newMissionId
+                selectedMissionTarget = data.getIntExtra(MissionHost.EXTRA_TARGET, 0)
+                selectedMissionLevel = data.getIntExtra(MissionHost.EXTRA_LEVEL, 1)
+                selectedScanCode = null
+                showSelectedMission()
+            }
         }
     }
 
@@ -117,6 +139,7 @@ class NewAlarmActivity : AppCompatActivity() {
             missionType = selectedMissionId,
             missionTarget = selectedMissionTarget,
             missionLevel = selectedMissionLevel,
+            scanCode = if (selectedMissionId == MissionType.SCAN.id) selectedScanCode else null,
             vibrate = binding.switchVibrate.isChecked,
             ringtoneName = selectedRingtoneName,
             ringtoneUrl = selectedRingtoneUrl,
@@ -217,8 +240,10 @@ class NewAlarmActivity : AppCompatActivity() {
             binding.timePicker.minute = alarm.minute
             binding.switchVibrate.isChecked = alarm.vibrate
             selectedMissionId = alarm.missionType
+            previousMissionId = alarm.missionType
             selectedMissionTarget = alarm.missionTarget
             selectedMissionLevel = alarm.missionLevel
+            selectedScanCode = alarm.scanCode
             selectedRingtoneName = alarm.ringtoneName
             selectedRingtoneUrl = alarm.ringtoneUrl
             selectedDays.clear()

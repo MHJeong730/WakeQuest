@@ -29,6 +29,8 @@
     <string name="mission_flip_sub">Accelerometer + proximity</string>
     <string name="mission_math">Math problems</string>
     <string name="mission_math_sub">Backup mission</string>
+    <string name="mission_scan">Scan a code</string>
+    <string name="mission_scan_sub">Camera and barcode</string>
     <string name="mission_unavailable">This mission isn\'t available on this device</string>
 
     <!-- Sign up / login -->
@@ -83,6 +85,7 @@
     <string name="target_lux">%1$d lux</string>
     <string name="target_flip_seconds">Hold %1$d s</string>
     <string name="target_problems">%1$d problems</string>
+    <string name="target_scan">One scan</string>
     <string name="level_low">Low</string>
     <string name="level_medium">Medium</string>
     <string name="level_high">High</string>
