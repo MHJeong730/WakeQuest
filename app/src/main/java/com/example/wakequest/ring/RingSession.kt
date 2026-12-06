@@ -26,7 +26,9 @@ data class RingState(
     val timedOut: Boolean = false,
     val startedAtMillis: Long = 0L,
     /** "Start mission"을 처음 누른 시각. 0이면 아직 시작 전 */
-    val missionStartedAtMillis: Long = 0L
+    val missionStartedAtMillis: Long = 0L,
+    val scanCode: String? = null
+
 ) {
     val snoozesLeft: Int get() = (snoozeLimit - snoozesUsed).coerceAtLeast(0)
 

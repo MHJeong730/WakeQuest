@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "d0c3360b75a163365d14394b9426467d",
+    "identityHash": "9102b834a5a0fb6df77eb7b1b53c8bc2",
     "entities": [
       {
         "tableName": "Alarm",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`alarmId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `alarmName` TEXT NOT NULL, `hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `isPm` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, `missionType` TEXT NOT NULL, `isEnabled` INTEGER NOT NULL, `syncId` TEXT NOT NULL, `ringtoneName` TEXT, `ringtoneUrl` TEXT, `ringtoneLocalPath` TEXT, `vibrate` INTEGER NOT NULL DEFAULT 1, `missionTarget` INTEGER NOT NULL DEFAULT 0, `missionLevel` INTEGER NOT NULL DEFAULT 1)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`alarmId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `alarmName` TEXT NOT NULL, `hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `isPm` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, `missionType` TEXT NOT NULL, `isEnabled` INTEGER NOT NULL, `syncId` TEXT NOT NULL, `ringtoneName` TEXT, `ringtoneUrl` TEXT, `ringtoneLocalPath` TEXT, `scanCode` TEXT, `vibrate` INTEGER NOT NULL DEFAULT 1, `missionTarget` INTEGER NOT NULL DEFAULT 0, `missionLevel` INTEGER NOT NULL DEFAULT 1)",
         "fields": [
           {
             "fieldPath": "alarmId",
@@ -75,6 +75,11 @@
           {
             "fieldPath": "ringtoneLocalPath",
             "columnName": "ringtoneLocalPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scanCode",
+            "columnName": "scanCode",
             "affinity": "TEXT"
           },
           {
@@ -175,7 +180,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd0c3360b75a163365d14394b9426467d')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9102b834a5a0fb6df77eb7b1b53c8bc2')"
     ]
   }
 }

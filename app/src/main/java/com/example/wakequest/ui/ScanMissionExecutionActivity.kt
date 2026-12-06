@@ -132,10 +132,11 @@ class ScanMissionExecutionActivity : AppCompatActivity() {
 
     /**
      * Target barcode value to match for mission completion.
-     * Hardcoded temporarily until database integration is complete.
+     * Checks RingSession's scanCode first, falls back to "WAKEQUEST-1234" if null/empty.
      */
     private fun getTargetBarcode(): String {
-        return "WAKEQUEST-1234"
+        val scanCode = com.example.wakequest.ring.RingSession.state.value.scanCode
+        return if (!scanCode.isNullOrEmpty()) scanCode else "WAKEQUEST-1234"
     }
 
     private fun onMissionComplete() {

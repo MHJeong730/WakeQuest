@@ -176,7 +176,8 @@ class AlarmRingService : Service() {
                 volumePercent = if (gradual) (RAMP_START_VOLUME * 100).roundToInt() else 100,
                 backupAvailable = false,
                 timedOut = false,
-                startedAtMillis = System.currentTimeMillis()
+                startedAtMillis = System.currentTimeMillis(),
+                scanCode = request.scanCode
             )
         )
         RingSession.saveActive(applicationContext, request.ownerKey, request.alarmId)
@@ -450,7 +451,8 @@ class AlarmRingService : Service() {
         val missionLevel: Int,
         val vibrate: Boolean,
         val ringtoneUrl: String?,
-        val ringtoneLocalPath: String?
+        val ringtoneLocalPath: String?,
+        val scanCode: String? = null
     ) {
         companion object {
             fun from(intent: Intent): RingRequest? {
@@ -467,7 +469,8 @@ class AlarmRingService : Service() {
                     missionLevel = intent.getIntExtra(EXTRA_MISSION_LEVEL, 1),
                     vibrate = intent.getBooleanExtra(EXTRA_VIBRATE, true),
                     ringtoneUrl = intent.getStringExtra(EXTRA_RINGTONE_URL),
-                    ringtoneLocalPath = intent.getStringExtra(EXTRA_RINGTONE_PATH)
+                    ringtoneLocalPath = intent.getStringExtra(EXTRA_RINGTONE_PATH),
+                    scanCode = intent.getStringExtra(EXTRA_SCAN_CODE)
                 )
             }
         }
@@ -489,6 +492,7 @@ class AlarmRingService : Service() {
         const val EXTRA_VIBRATE = "EXTRA_VIBRATE"
         const val EXTRA_RINGTONE_URL = "EXTRA_RINGTONE_URL"
         const val EXTRA_RINGTONE_PATH = "EXTRA_RINGTONE_PATH"
+        const val EXTRA_SCAN_CODE = "EXTRA_SCAN_CODE"
         const val EXTRA_MISSION_OVERRIDE = "EXTRA_MISSION_OVERRIDE"
 
         private const val CHANNEL_ID = "wakequest_alarm"
@@ -521,6 +525,7 @@ class AlarmRingService : Service() {
                 .putExtra(EXTRA_VIBRATE, alarm.vibrate)
                 .putExtra(EXTRA_RINGTONE_URL, alarm.ringtoneUrl)
                 .putExtra(EXTRA_RINGTONE_PATH, alarm.ringtoneLocalPath)
+                .putExtra(EXTRA_SCAN_CODE, alarm.scanCode)
             ContextCompat.startForegroundService(context, intent)
         }
 

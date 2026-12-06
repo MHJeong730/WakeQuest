@@ -18,6 +18,7 @@ data class Alarm(
     val ringtoneName: String? = null,
     val ringtoneUrl: String? = null,
     val ringtoneLocalPath: String? = null,
+    val scanCode: String? = null,
     // ---- DB v4 ----
     /** 울릴 때 진동도 함께 할지 (알람별) */
     @ColumnInfo(defaultValue = "1") val vibrate: Boolean = true,
