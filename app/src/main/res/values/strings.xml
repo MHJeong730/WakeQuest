@@ -26,7 +26,7 @@
     <string name="mission_light">Turn on the light</string>
     <string name="mission_light_sub">Light sensor</string>
     <string name="mission_flip">Flip face-down</string>
-    <string name="mission_flip_sub">Accelerometer + proximity</string>
+    <string name="mission_flip_sub">Accelerometer</string>
     <string name="mission_math">Math problems</string>
     <string name="mission_math_sub">Backup mission</string>
     <string name="mission_scan">Scan a code</string>
